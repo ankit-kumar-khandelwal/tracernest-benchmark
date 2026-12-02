@@ -26,7 +26,7 @@ Review staged files for secrets before committing. For an existing repository, u
 
 ## 3. Publish a new benchmark version
 
-The release workflow triggers on changes to `package.json` or `package-lock.json`, or manual dispatch. Only the default branch runs benchmarks. It compares the exact stable dependency version against `public/benchmarks/latest.json`. Equal versions and downgrades are skipped; prereleases and version ranges are rejected. A missing latest report triggers an initial benchmark, subject to archive validation.
+The release workflow triggers on changes to `package.json` or `package-lock.json`, or manual dispatch. Only the default branch runs benchmarks. It compares the exact stable dependency version against `public/benchmarks/latest.json`. Both upgrades and downgrades (any version different from the latest published report) trigger a benchmark, report publish, and Pages deployment. Equal versions are skipped; prereleases and version ranges are rejected. A missing latest report triggers an initial benchmark, subject to archive validation.
 
 ```bash
 npm install --save-exact tracernest-logger@<NEW_VERSION> --ignore-scripts
@@ -42,7 +42,7 @@ Replace `<NEW_VERSION>` with an actual published stable version. Commit both man
 
 ## 4. Automated execution
 
-The workflow checks out the default branch, detects upgrades numerically, installs locked dependencies, validates the source and existing reports, starts disposable database services, runs the Publication profile with ten samples and 250 ms cooldown, validates the new report, and builds the portal. Raw records and validated reports are uploaded as Actions artifacts. A separate write-enabled job rejects a changed source commit, downloads the validated archive, rebuilds, commits reports and pushes them before deploying to Pages. Benchmark or validation failure prevents promotion. Database services are cleaned up even on failure.
+The workflow checks out the default branch, detects version changes (upgrades or downgrades) numerically, installs locked dependencies, validates the source and existing reports, starts disposable database services, runs the Publication profile with ten samples and 250 ms cooldown, validates the new report, and builds the portal. Raw records and validated reports are uploaded as Actions artifacts. A separate write-enabled job rejects a changed source commit, downloads the validated archive, rebuilds, commits reports and pushes them before deploying to Pages. Benchmark or validation failure prevents promotion. Database services are cleaned up even on failure.
 
 The benchmark job uses Ubuntu 24.04, the repository's `.node-version`, and a 355-minute timeout. `--installed` avoids replacing locked dependencies but omits registry tarball sizes. The Publication profile may be expensive and is not guaranteed to finish within the timeout. Monitor runner usage and storage readiness.
 
@@ -68,7 +68,7 @@ The existing build generates an integrity manifest. Never hand-edit measured res
 | ci.yml | Source and browser validation |
 | benchmark.yml | Scheduled/manual diagnostic artifacts; no automatic promotion |
 | pages.yml | Manual deployment of committed reports |
-| benchmark-release.yml | Upgrade-triggered benchmark, report commit and Pages deployment |
+| benchmark-release.yml | Version-change-triggered benchmark, report commit and Pages deployment |
 
 The release and manual Pages workflows share a concurrency group. GitHub can replace pending runs; the release checks the latest default-branch source on checkout. Avoid concurrent manual report promotions. Bot pushes made using GITHUB_TOKEN normally do not trigger other push workflows.
 

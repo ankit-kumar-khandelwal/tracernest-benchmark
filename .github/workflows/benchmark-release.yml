@@ -1,4 +1,4 @@
-name: Benchmark and publish upgraded TracerNest
+name: Benchmark and publish changed TracerNest version
 on:
   push:
     paths: [package.json, package-lock.json]
@@ -25,7 +25,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: .node-version
-      - name: Detect upgrade
+      - name: Detect version change
         id: version
         run: |
           node <<'NODE'
@@ -40,7 +40,7 @@ jobs:
             for(let i=0;i<3;i++) if(x[i]!==y[i]) return x[i]>y[i]?1:-1;
             return 0;
           }
-          const changed = previous === null || compare(version,previous)>0;
+          const changed = previous === null || compare(version,previous)!==0;
           fs.appendFileSync(process.env.GITHUB_OUTPUT, `version=${version}\nchanged=${changed}\n`);
           console.log({version,previous,changed});
           NODE
