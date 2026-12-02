@@ -1,0 +1,57 @@
+{
+  "name": "tracernest-benchmark",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "benchmark": "node benchmark/run.mts",
+    "dev": "vite --base ./",
+    "build": "vite build --base ./ && node benchmark/artifacts.mts dist",
+    "preview": "vite preview --base ./",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test benchmark/*.test.mts",
+    "validate:artifacts": "node benchmark/artifacts.mts",
+    "lint": "oxlint --deny correctness",
+    "test:browser": "node qa/run-browser.mts"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "bole": "6.0.15",
+    "bunyan": "1.8.15",
+    "errsole": "2.18.2",
+    "express": "5.3.0",
+    "fastify": "5.12.8",
+    "log4js": "6.9.1",
+    "loglevel": "1.9.2",
+    "mysql2": "3.26.0",
+    "pino": "10.4.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "roarr": "7.21.7",
+    "signale": "1.4.0",
+    "tracernest-logger": "2.0.1",
+    "tslog": "5.5.0",
+    "winston": "3.19.0"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@types/express": "5.0.6",
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "oxlint": "1.96.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.1"
+  },
+  "overrides": {
+    "errsole-sqlite": {
+      "sqlite3": "6.0.1"
+    },
+    "sqlite3": {
+      "tar": "8.0.2"
+    }
+  }
+}

@@ -1,0 +1,73 @@
+name: Generate benchmark artifacts
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Exact TracerNest npm version (blank selects latest)
+        type: string
+        required: false
+      profile:
+        description: Benchmark profile
+        type: choice
+        default: standard
+        options: [quick, standard, full, publication, stress, endurance, storage, comparison, regression]
+  repository_dispatch:
+    types: [tracernest-npm-published]
+  schedule:
+    - cron: '23 4 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: benchmark-execution
+  cancel-in-progress: false
+
+jobs:
+  benchmark:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    env:
+      PROFILE: ${{ inputs.profile || 'standard' }}
+      TRACERNEST_VERSION: ${{ inputs.version || github.event.client_payload.version || '' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - run: npm ci --ignore-scripts
+      - run: npm run validate:artifacts
+      - name: Require the exact published release
+        if: github.event_name == 'repository_dispatch'
+        run: test -n "$TRACERNEST_VERSION"
+      - name: Start temporary storage services
+        if: contains(fromJSON('["storage","full","publication"]'), env.PROFILE)
+        run: |
+          docker compose -f benchmark/compose.yml up --wait --wait-timeout 180
+          echo "BENCH_DATABASES=1" >> "$GITHUB_ENV"
+      - name: Execute benchmarks
+        run: npm run benchmark -- --profile "$PROFILE"
+      - name: Verify report bundle
+        run: npm run validate:artifacts
+      - name: Upload raw execution records
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw-benchmark-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .benchmark-tmp/raw/*.json
+          include-hidden-files: true
+          if-no-files-found: warn
+      - name: Upload validated report bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: validated-reports
+          path: public/benchmarks
+          if-no-files-found: error
+      - name: Stop temporary storage services
+        if: always() && contains(fromJSON('["storage","full","publication"]'), env.PROFILE)
+        run: docker compose -f benchmark/compose.yml down -v
+

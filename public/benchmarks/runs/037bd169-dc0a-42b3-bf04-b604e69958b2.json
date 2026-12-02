@@ -1,0 +1,1888 @@
+{
+  "schemaVersion": 2,
+  "methodology": 2,
+  "id": "037bd169-dc0a-42b3-bf04-b604e69958b2",
+  "generatedAt": "2026-12-02T07:09:57.474Z",
+  "profile": "quick",
+  "version": "2.0.1",
+  "versions": {
+    "bole": "6.0.15",
+    "bunyan": "1.8.15",
+    "errsole": "2.18.2",
+    "express": "5.3.0",
+    "fastify": "5.12.8",
+    "log4js": "6.9.1",
+    "loglevel": "1.9.2",
+    "mysql2": "3.26.0",
+    "pino": "10.4.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "roarr": "7.21.7",
+    "signale": "1.4.0",
+    "tracernest-logger": "2.0.1",
+    "tslog": "5.5.0",
+    "winston": "3.19.0"
+  },
+  "settings": {
+    "iterations": 2,
+    "warmups": 1,
+    "gc": true
+  },
+  "environment": {
+    "node": "v24.13.1",
+    "v8": "13.6.233.17-node.40",
+    "platform": "win32",
+    "release": "10.0.26300",
+    "arch": "x64",
+    "cpu": "Intel(R) Core(TM) i7-8565U CPU @ 1.80GHz",
+    "logicalCpus": 8,
+    "availableCpus": 8,
+    "memoryBytes": 34095218688,
+    "runner": null,
+    "runnerImage": null,
+    "commit": null,
+    "runId": null,
+    "runUrl": null
+  },
+  "results": [
+    {
+      "id": "logging/plain-1000/tracernest-logger",
+      "category": "logging",
+      "workload": "plain-1000",
+      "operations": 1000,
+      "parameters": {
+        "shape": "plain",
+        "cap": 5000
+      },
+      "target": "tracernest-logger",
+      "status": "passed",
+      "samples": [
+        {
+          "elapsedMs": 5.239299999999957,
+          "operations": 1000,
+          "operationsPerSecond": 190865.191914952,
+          "userCpuMs": 31,
+          "systemCpuMs": 0,
+          "normalizedCpuPercent": 73.96026186704391,
+          "startRssBytes": 109019136,
+          "endRssBytes": 109019136,
+          "processHighWaterRssBytes": 109428736,
+          "startHeapBytes": 21362928,
+          "endHeapBytes": 22913792,
+          "observedPeakHeapBytes": 22914416,
+          "observedPeakExternalBytes": 10465960,
+          "postGcHeapBytes": 21581152,
+          "postGcRssBytes": 109359104,
+          "postGcExternalBytes": 10465940,
+          "eventLoopUtilization": 1
+        },
+        {
+          "elapsedMs": 4.949100000000044,
+          "operations": 1000,
+          "operationsPerSecond": 202056.93964559032,
+          "userCpuMs": 0,
+          "systemCpuMs": 16,
+          "normalizedCpuPercent": 40.411387929118064,
+          "startRssBytes": 106921984,
+          "endRssBytes": 106967040,
+          "processHighWaterRssBytes": 107233280,
+          "startHeapBytes": 21347992,
+          "endHeapBytes": 22898856,
+          "observedPeakHeapBytes": 22899480,
+          "observedPeakExternalBytes": 10465940,
+          "postGcHeapBytes": 21564664,
+          "postGcRssBytes": 107167744,
+          "postGcExternalBytes": 10465940,
+          "eventLoopUtilization": 1
+        }
+      ],
+      "metrics": {
+        "elapsedMs": {
+          "min": 4.949100000000044,
+          "max": 5.239299999999957,
+          "median": 5.094200000000001,
+          "standardDeviation": 0.1450999999999567
+        },
+        "operations": {
+          "min": 1000,
+          "max": 1000,
+          "median": 1000,
+          "standardDeviation": 0
+        },
+        "operationsPerSecond": {
+          "min": 190865.191914952,
+          "max": 202056.93964559032,
+          "median": 196461.06578027116,
+          "standardDeviation": 5595.873865319154
+        },
+        "userCpuMs": {
+          "min": 0,
+          "max": 31,
+          "median": 15.5,
+          "standardDeviation": 15.5
+        },
+        "systemCpuMs": {
+          "min": 0,
+          "max": 16,
+          "median": 8,
+          "standardDeviation": 8
+        },
+        "normalizedCpuPercent": {
+          "min": 40.411387929118064,
+          "max": 73.96026186704391,
+          "median": 57.18582489808099,
+          "standardDeviation": 16.774436968962924
+        },
+        "startRssBytes": {
+          "min": 106921984,
+          "max": 109019136,
+          "median": 107970560,
+          "standardDeviation": 1048576
+        },
+        "endRssBytes": {
+          "min": 106967040,
+          "max": 109019136,
+          "median": 107993088,
+          "standardDeviation": 1026048
+        },
+        "processHighWaterRssBytes": {
+          "min": 107233280,
+          "max": 109428736,
+          "median": 108331008,
+          "standardDeviation": 1097728
+        },
+        "startHeapBytes": {
+          "min": 21347992,
+          "max": 21362928,
+          "median": 21355460,
+          "standardDeviation": 7468
+        },
+        "endHeapBytes": {
+          "min": 22898856,
+          "max": 22913792,
+          "median": 22906324,
+          "standardDeviation": 7468
+        },
+        "observedPeakHeapBytes": {
+          "min": 22899480,
+          "max": 22914416,
+          "median": 22906948,
+          "standardDeviation": 7468
+        },
+        "observedPeakExternalBytes": {
+          "min": 10465940,
+          "max": 10465960,
+          "median": 10465950,
+          "standardDeviation": 10
+        },
+        "postGcHeapBytes": {
+          "min": 21564664,
+          "max": 21581152,
+          "median": 21572908,
+          "standardDeviation": 8244
+        },
+        "postGcRssBytes": {
+          "min": 107167744,
+          "max": 109359104,
+          "median": 108263424,
+          "standardDeviation": 1095680
+        },
+        "postGcExternalBytes": {
+          "min": 10465940,
+          "max": 10465940,
+          "median": 10465940,
+          "standardDeviation": 0
+        },
+        "eventLoopUtilization": {
+          "min": 1,
+          "max": 1,
+          "median": 1,
+          "standardDeviation": 0
+        }
+      }
+    },
+    {
+      "id": "logging/structured-1000/tracernest-logger",
+      "category": "logging",
+      "workload": "structured-1000",
+      "operations": 1000,
+      "parameters": {
+        "shape": "structured",
+        "cap": 5000
+      },
+      "target": "tracernest-logger",
+      "status": "passed",
+      "samples": [
+        {
+          "elapsedMs": 6.621499999999969,
+          "operations": 1000,
+          "operationsPerSecond": 151023.18205844666,
+          "userCpuMs": 31,
+          "systemCpuMs": 0,
+          "normalizedCpuPercent": 58.52148304764809,
+          "startRssBytes": 107479040,
+          "endRssBytes": 107974656,
+          "processHighWaterRssBytes": 108429312,
+          "startHeapBytes": 21439088,
+          "endHeapBytes": 23072408,
+          "observedPeakHeapBytes": 23073032,
+          "observedPeakExternalBytes": 10465940,
+          "postGcHeapBytes": 21746504,
+          "postGcRssBytes": 108425216,
+          "postGcExternalBytes": 10465940,
+          "eventLoopUtilization": 1
+        },
+        {
+          "elapsedMs": 6.176799999999957,
+          "operations": 1000,
+          "operationsPerSecond": 161896.12744463264,
+          "userCpuMs": 16,
+          "systemCpuMs": 0,
+          "normalizedCpuPercent": 32.37922548892653,
+          "startRssBytes": 106614784,
+          "endRssBytes": 107069440,
+          "processHighWaterRssBytes": 107552768,
+          "startHeapBytes": 21440272,
+          "endHeapBytes": 23073992,
+          "observedPeakHeapBytes": 23074616,
+          "observedPeakExternalBytes": 10465940,
+          "postGcHeapBytes": 21746288,
+          "postGcRssBytes": 107552768,
+          "postGcExternalBytes": 10465940,
+          "eventLoopUtilization": 1
+        }
+      ],
+      "metrics": {
+        "elapsedMs": {
+          "min": 6.176799999999957,
+          "max": 6.621499999999969,
+          "median": 6.399149999999963,
+          "standardDeviation": 0.22235000000000582
+        },
+        "operations": {
+          "min": 1000,
+          "max": 1000,
+          "median": 1000,
+          "standardDeviation": 0
+        },
+        "operationsPerSecond": {
+          "min": 151023.18205844666,
+          "max": 161896.12744463264,
+          "median": 156459.65475153964,
+          "standardDeviation": 5436.47269309299
+        },
+        "userCpuMs": {
+          "min": 16,
+          "max": 31,
+          "median": 23.5,
+          "standardDeviation": 7.5
+        },
+        "systemCpuMs": {
+          "min": 0,
+          "max": 0,
+          "median": 0,
+          "standardDeviation": 0
+        },
+        "normalizedCpuPercent": {
+          "min": 32.37922548892653,
+          "max": 58.52148304764809,
+          "median": 45.45035426828731,
+          "standardDeviation": 13.07112877936078
+        },
+        "startRssBytes": {
+          "min": 106614784,
+          "max": 107479040,
+          "median": 107046912,
+          "standardDeviation": 432128
+        },
+        "endRssBytes": {
+          "min": 107069440,
+          "max": 107974656,
+          "median": 107522048,
+          "standardDeviation": 452608
+        },
+        "processHighWaterRssBytes": {
+          "min": 107552768,
+          "max": 108429312,
+          "median": 107991040,
+          "standardDeviation": 438272
+        },
+        "startHeapBytes": {
+          "min": 21439088,
+          "max": 21440272,
+          "median": 21439680,
+          "standardDeviation": 592
+        },
+        "endHeapBytes": {
+          "min": 23072408,
+          "max": 23073992,
+          "median": 23073200,
+          "standardDeviation": 792
+        },
+        "observedPeakHeapBytes": {
+          "min": 23073032,
+          "max": 23074616,
+          "median": 23073824,
+          "standardDeviation": 792
+        },
+        "observedPeakExternalBytes": {
+          "min": 10465940,
+          "max": 10465940,
+          "median": 10465940,
+          "standardDeviation": 0
+        },
+        "postGcHeapBytes": {
+          "min": 21746288,
+          "max": 21746504,
+          "median": 21746396,
+          "standardDeviation": 108
+        },
+        "postGcRssBytes": {
+          "min": 107552768,
+          "max": 108425216,
+          "median": 107988992,
+          "standardDeviation": 436224
+        },
+        "postGcExternalBytes": {
+          "min": 10465940,
+          "max": 10465940,
+          "median": 10465940,
+          "standardDeviation": 0
+        },
+        "eventLoopUtilization": {
+          "min": 1,
+          "max": 1,
+          "median": 1,
+          "standardDeviation": 0
+        }
+      }
+    },
+    {
+      "id": "memory/idle-baseline/application",
+      "category": "memory",
+      "workload": "idle-baseline",
+      "operations": 1,
+      "parameters": {
+        "durationMs": 150
+      },
+      "target": "application",
+      "status": "passed",
+      "samples": [
+        {
+          "elapsedMs": 155.86840000000007,
+          "operations": 1,
+          "operationsPerSecond": 6.415668602487737,
+          "userCpuMs": 0,
+          "systemCpuMs": 0,
+          "normalizedCpuPercent": 0,
+          "startRssBytes": 104284160,
+          "endRssBytes": 104288256,
+          "processHighWaterRssBytes": 104501248,
+          "startHeapBytes": 20853384,
+          "endHeapBytes": 20894456,
+          "observedPeakHeapBytes": 20894680,
+          "observedPeakExternalBytes": 10461884,
+          "postGcHeapBytes": 20859384,
+          "postGcRssBytes": 104501248,
+          "postGcExternalBytes": 10461740,
+          "eventLoopUtilization": 0.015063622744408242,
+          "eventLoopMeanMs": 15.590493090909092,
+          "eventLoopP95Ms": 16.318463,
+          "eventLoopP99Ms": 16.703487,
+          "eventLoopMaxMs": 16.703487
+        },
+        {
+          "elapsedMs": 156.64840000000004,
+          "operations": 1,
+          "operationsPerSecond": 6.383723038345746,
+          "userCpuMs": 0,
+          "systemCpuMs": 0,
+          "normalizedCpuPercent": 0,
+          "startRssBytes": 104591360,
+          "endRssBytes": 104595456,
+          "processHighWaterRssBytes": 104660992,
+          "startHeapBytes": 20851624,
+          "endHeapBytes": 20885480,
+          "observedPeakHeapBytes": 20885704,
+          "observedPeakExternalBytes": 10461884,
+          "postGcHeapBytes": 20857800,
+          "postGcRssBytes": 104656896,
+          "postGcExternalBytes": 10461740,
+          "eventLoopUtilization": 0.009895319848928635,
+          "eventLoopMeanMs": 15.589748363636364,
+          "eventLoopP95Ms": 16.154623,
+          "eventLoopP99Ms": 16.457727,
+          "eventLoopMaxMs": 16.457727
+        }
+      ],
+      "metrics": {
+        "elapsedMs": {
+          "min": 155.86840000000007,
+          "max": 156.64840000000004,
+          "median": 156.25840000000005,
+          "standardDeviation": 0.38999999999998636
+        },
+        "operations": {
+          "min": 1,
+          "max": 1,
+          "median": 1,
+          "standardDeviation": 0
+        },
+        "operationsPerSecond": {
+          "min": 6.383723038345746,
+          "max": 6.415668602487737,
+          "median": 6.399695820416742,
+          "standardDeviation": 0.015972782070995617
+        },
+        "userCpuMs": {
+          "min": 0,
+          "max": 0,
+          "median": 0,
+          "standardDeviation": 0
+        },
+        "systemCpuMs": {
+          "min": 0,
+          "max": 0,
+          "median": 0,
+          "standardDeviation": 0
+        },
+        "normalizedCpuPercent": {
+          "min": 0,
+          "max": 0,
+          "median": 0,
+          "standardDeviation": 0
+        },
+        "startRssBytes": {
+          "min": 104284160,
+          "max": 104591360,
+          "median": 104437760,
+          "standardDeviation": 153600
+        },
+        "endRssBytes": {
+          "min": 104288256,
+          "max": 104595456,
+          "median": 104441856,
+          "standardDeviation": 153600
+        },
+        "processHighWaterRssBytes": {
+          "min": 104501248,
+          "max": 104660992,
+          "median": 104581120,
+          "standardDeviation": 79872
+        },
+        "startHeapBytes": {
+          "min": 20851624,
+          "max": 20853384,
+          "median": 20852504,
+          "standardDeviation": 880
+        },
+        "endHeapBytes": {
+          "min": 20885480,
+          "max": 20894456,
+          "median": 20889968,
+          "standardDeviation": 4488
+        },
+        "observedPeakHeapBytes": {
+          "min": 20885704,
+          "max": 20894680,
+          "median": 20890192,
+          "standardDeviation": 4488
+        },
+        "observedPeakExternalBytes": {
+          "min": 10461884,
+          "max": 10461884,
+          "median": 10461884,
+          "standardDeviation": 0
+        },
+        "postGcHeapBytes": {
+          "min": 20857800,
+          "max": 20859384,
+          "median": 20858592,
+          "standardDeviation": 792
+        },
+        "postGcRssBytes": {
+          "min": 104501248,
+          "max": 104656896,
+          "median": 104579072,
+          "standardDeviation": 77824
+        },
+        "postGcExternalBytes": {
+          "min": 10461740,
+          "max": 10461740,
+          "median": 10461740,
+          "standardDeviation": 0
+        },
+        "eventLoopUtilization": {
+          "min": 0.009895319848928635,
+          "max": 0.015063622744408242,
+          "median": 0.012479471296668439,
+          "standardDeviation": 0.0025841514477398034
+        },
+        "eventLoopMeanMs": {
+          "min": 15.589748363636364,
+          "max": 15.590493090909092,
+          "median": 15.590120727272728,
+          "standardDeviation": 0.00037236363636417025
+        },
+        "eventLoopP95Ms": {
+          "min": 16.154623,
+          "max": 16.318463,
+          "median": 16.236543,
+          "standardDeviation": 0.08192000000000021
+        },
+        "eventLoopP99Ms": {
+          "min": 16.457727,
+          "max": 16.703487,
+          "median": 16.580607,
+          "standardDeviation": 0.12288000000000032
+        },
+        "eventLoopMaxMs": {
+          "min": 16.457727,
+          "max": 16.703487,
+          "median": 16.580607,
+          "standardDeviation": 0.12288000000000032
+        }
+      }
+    },
+    {
+      "id": "memory/idle-initialized/tracernest-logger",
+      "category": "memory",
+      "workload": "idle-initialized",
+      "operations": 1,
+      "parameters": {
+        "durationMs": 150
+      },
+      "target": "tracernest-logger",
+      "baseline": "memory/idle-baseline/application",
+      "status": "passed",
+      "samples": [
+        {
+          "elapsedMs": 157.1015,
+          "operations": 1,
+          "operationsPerSecond": 6.365311597915998,
+          "userCpuMs": 0,
+          "systemCpuMs": 0,
+          "normalizedCpuPercent": 0,
+          "startRssBytes": 106758144,
+          "endRssBytes": 106758144,
+          "processHighWaterRssBytes": 106897408,
+          "startHeapBytes": 21044872,
+          "endHeapBytes": 21093968,
+          "observedPeakHeapBytes": 21094192,
+          "observedPeakExternalBytes": 10461960,
+          "postGcHeapBytes": 21059856,
+          "postGcRssBytes": 106897408,
+          "postGcExternalBytes": 10461740,
+          "eventLoopUtilization": 0.010857568618583292,
+          "eventLoopMeanMs": 15.7581312,
+          "eventLoopP95Ms": 16.531455,
+          "eventLoopP99Ms": 16.531455,
+          "eventLoopMaxMs": 16.531455
+        },
+        {
+          "elapsedMs": 157.12019999999984,
+          "operations": 1,
+          "operationsPerSecond": 6.364554016606401,
+          "userCpuMs": 0,
+          "systemCpuMs": 0,
+          "normalizedCpuPercent": 0,
+          "startRssBytes": 105799680,
+          "endRssBytes": 105799680,
+          "processHighWaterRssBytes": 105832448,
+          "startHeapBytes": 21033360,
+          "endHeapBytes": 21264648,
+          "observedPeakHeapBytes": 21264872,
+          "observedPeakExternalBytes": 10461922,
+          "postGcHeapBytes": 21048384,
+          "postGcRssBytes": 105832448,
+          "postGcExternalBytes": 10461740,
+          "eventLoopUtilization": 0.014674297745106526,
+          "eventLoopMeanMs": 15.685818181818181,
+          "eventLoopP95Ms": 16.277503,
+          "eventLoopP99Ms": 16.465919,
+          "eventLoopMaxMs": 16.465919
+        }
+      ],
+      "metrics": {
+        "elapsedMs": {
+          "min": 157.1015,
+          "max": 157.12019999999984,
+          "median": 157.1108499999999,
+          "standardDeviation": 0.009349999999926695
+        },
+        "operations": {
+          "min": 1,
+          "max": 1,
+          "median": 1,
+          "standardDeviation": 0
+        },
+        "operationsPerSecond": {
+          "min": 6.364554016606401,
+          "max": 6.365311597915998,
+          "median": 6.3649328072612,
+          "standardDeviation": 0.00037879065479851093
+        },
+        "userCpuMs": {
+          "min": 0,
+          "max": 0,
+          "median": 0,
+          "standardDeviation": 0
+        },
+        "systemCpuMs": {
+          "min": 0,
+          "max": 0,
+          "median": 0,
+          "standardDeviation": 0
+        },
+        "normalizedCpuPercent": {
+          "min": 0,
+          "max": 0,
+          "median": 0,
+          "standardDeviation": 0
+        },
+        "startRssBytes": {
+          "min": 105799680,
+          "max": 106758144,
+          "median": 106278912,
+          "standardDeviation": 479232
+        },
+        "endRssBytes": {
+          "min": 105799680,
+          "max": 106758144,
+          "median": 106278912,
+          "standardDeviation": 479232
+        },
+        "processHighWaterRssBytes": {
+          "min": 105832448,
+          "max": 106897408,
+          "median": 106364928,
+          "standardDeviation": 532480
+        },
+        "startHeapBytes": {
+          "min": 21033360,
+          "max": 21044872,
+          "median": 21039116,
+          "standardDeviation": 5756
+        },
+        "endHeapBytes": {
+          "min": 21093968,
+          "max": 21264648,
+          "median": 21179308,
+          "standardDeviation": 85340
+        },
+        "observedPeakHeapBytes": {
+          "min": 21094192,
+          "max": 21264872,
+          "median": 21179532,
+          "standardDeviation": 85340
+        },
+        "observedPeakExternalBytes": {
+          "min": 10461922,
+          "max": 10461960,
+          "median": 10461941,
+          "standardDeviation": 19
+        },
+        "postGcHeapBytes": {
+          "min": 21048384,
+          "max": 21059856,
+          "median": 21054120,
+          "standardDeviation": 5736
+        },
+        "postGcRssBytes": {
+          "min": 105832448,
+          "max": 106897408,
+          "median": 106364928,
+          "standardDeviation": 532480
+        },
+        "postGcExternalBytes": {
+          "min": 10461740,
+          "max": 10461740,
+          "median": 10461740,
+          "standardDeviation": 0
+        },
+        "eventLoopUtilization": {
+          "min": 0.010857568618583292,
+          "max": 0.014674297745106526,
+          "median": 0.012765933181844909,
+          "standardDeviation": 0.001908364563261617
+        },
+        "eventLoopMeanMs": {
+          "min": 15.685818181818181,
+          "max": 15.7581312,
+          "median": 15.72197469090909,
+          "standardDeviation": 0.03615650909090906
+        },
+        "eventLoopP95Ms": {
+          "min": 16.277503,
+          "max": 16.531455,
+          "median": 16.404479000000002,
+          "standardDeviation": 0.12697600000000087
+        },
+        "eventLoopP99Ms": {
+          "min": 16.465919,
+          "max": 16.531455,
+          "median": 16.498687,
+          "standardDeviation": 0.032768000000000796
+        },
+        "eventLoopMaxMs": {
+          "min": 16.465919,
+          "max": 16.531455,
+          "median": 16.498687,
+          "standardDeviation": 0.032768000000000796
+        }
+      }
+    },
+    {
+      "id": "startup/application/application",
+      "category": "startup",
+      "workload": "application",
+      "operations": 1,
+      "parameters": {},
+      "target": "application",
+      "status": "passed",
+      "samples": [
+        {
+          "initMs": 0,
+          "storeInitMs": 0,
+          "startupAndShutdownMs": 0.1689000000001215,
+          "elapsedMs": 0.2481999999999971,
+          "operations": 1,
+          "operationsPerSecond": 4029.0088638195475,
+          "userCpuMs": 0,
+          "systemCpuMs": 0,
+          "normalizedCpuPercent": 0,
+          "startRssBytes": 104976384,
+          "endRssBytes": 104980480,
+          "processHighWaterRssBytes": 105037824,
+          "startHeapBytes": 20866248,
+          "endHeapBytes": 20887296,
+          "observedPeakHeapBytes": 20887920,
+          "observedPeakExternalBytes": 10461940,
+          "postGcHeapBytes": 20848984,
+          "postGcRssBytes": 105037824,
+          "postGcExternalBytes": 10461940,
+          "eventLoopUtilization": 1,
+          "coldImportMs": 0.010699999999985721
+        },
+        {
+          "initMs": 0,
+          "storeInitMs": 0,
+          "startupAndShutdownMs": 0.20289999999999964,
+          "elapsedMs": 0.2925999999999931,
+          "operations": 1,
+          "operationsPerSecond": 3417.6349965824456,
+          "userCpuMs": 0,
+          "systemCpuMs": 0,
+          "normalizedCpuPercent": 0,
+          "startRssBytes": 105684992,
+          "endRssBytes": 105689088,
+          "processHighWaterRssBytes": 105730048,
+          "startHeapBytes": 20869352,
+          "endHeapBytes": 20890400,
+          "observedPeakHeapBytes": 20891024,
+          "observedPeakExternalBytes": 10462170,
+          "postGcHeapBytes": 20850800,
+          "postGcRssBytes": 105725952,
+          "postGcExternalBytes": 10461940,
+          "eventLoopUtilization": 1,
+          "coldImportMs": 0.0070999999999799
+        }
+      ],
+      "metrics": {
+        "initMs": {
+          "min": 0,
+          "max": 0,
+          "median": 0,
+          "standardDeviation": 0
+        },
+        "storeInitMs": {
+          "min": 0,
+          "max": 0,
+          "median": 0,
+          "standardDeviation": 0
+        },
+        "startupAndShutdownMs": {
+          "min": 0.1689000000001215,
+          "max": 0.20289999999999964,
+          "median": 0.18590000000006057,
+          "standardDeviation": 0.016999999999939064
+        },
+        "elapsedMs": {
+          "min": 0.2481999999999971,
+          "max": 0.2925999999999931,
+          "median": 0.2703999999999951,
+          "standardDeviation": 0.022199999999998
+        },
+        "operations": {
+          "min": 1,
+          "max": 1,
+          "median": 1,
+          "standardDeviation": 0
+        },
+        "operationsPerSecond": {
+          "min": 3417.6349965824456,
+          "max": 4029.0088638195475,
+          "median": 3723.3219302009966,
+          "standardDeviation": 305.68693361855094
+        },
+        "userCpuMs": {
+          "min": 0,
+          "max": 0,
+          "median": 0,
+          "standardDeviation": 0
+        },
+        "systemCpuMs": {
+          "min": 0,
+          "max": 0,
+          "median": 0,
+          "standardDeviation": 0
+        },
+        "normalizedCpuPercent": {
+          "min": 0,
+          "max": 0,
+          "median": 0,
+          "standardDeviation": 0
+        },
+        "startRssBytes": {
+          "min": 104976384,
+          "max": 105684992,
+          "median": 105330688,
+          "standardDeviation": 354304
+        },
+        "endRssBytes": {
+          "min": 104980480,
+          "max": 105689088,
+          "median": 105334784,
+          "standardDeviation": 354304
+        },
+        "processHighWaterRssBytes": {
+          "min": 105037824,
+          "max": 105730048,
+          "median": 105383936,
+          "standardDeviation": 346112
+        },
+        "startHeapBytes": {
+          "min": 20866248,
+          "max": 20869352,
+          "median": 20867800,
+          "standardDeviation": 1552
+        },
+        "endHeapBytes": {
+          "min": 20887296,
+          "max": 20890400,
+          "median": 20888848,
+          "standardDeviation": 1552
+        },
+        "observedPeakHeapBytes": {
+          "min": 20887920,
+          "max": 20891024,
+          "median": 20889472,
+          "standardDeviation": 1552
+        },
+        "observedPeakExternalBytes": {
+          "min": 10461940,
+          "max": 10462170,
+          "median": 10462055,
+          "standardDeviation": 115
+        },
+        "postGcHeapBytes": {
+          "min": 20848984,
+          "max": 20850800,
+          "median": 20849892,
+          "standardDeviation": 908
+        },
+        "postGcRssBytes": {
+          "min": 105037824,
+          "max": 105725952,
+          "median": 105381888,
+          "standardDeviation": 344064
+        },
+        "postGcExternalBytes": {
+          "min": 10461940,
+          "max": 10461940,
+          "median": 10461940,
+          "standardDeviation": 0
+        },
+        "eventLoopUtilization": {
+          "min": 1,
+          "max": 1,
+          "median": 1,
+          "standardDeviation": 0
+        },
+        "coldImportMs": {
+          "min": 0.0070999999999799,
+          "max": 0.010699999999985721,
+          "median": 0.00889999999998281,
+          "standardDeviation": 0.0018000000000029104
+        }
+      }
+    },
+    {
+      "id": "startup/tracernest-initialize-stop/tracernest-logger",
+      "category": "startup",
+      "workload": "tracernest-initialize-stop",
+      "operations": 1,
+      "parameters": {},
+      "target": "tracernest-logger",
+      "baseline": "startup/application/application",
+      "status": "passed",
+      "samples": [
+        {
+          "initMs": 65.16949999999997,
+          "storeInitMs": 55.32569999999987,
+          "startupAndShutdownMs": 170.43689999999992,
+          "elapsedMs": 170.58820000000014,
+          "operations": 1,
+          "operationsPerSecond": 5.8620701783593425,
+          "userCpuMs": 31,
+          "systemCpuMs": 0,
+          "normalizedCpuPercent": 2.2715521941142454,
+          "startRssBytes": 105132032,
+          "endRssBytes": 106364928,
+          "processHighWaterRssBytes": 106397696,
+          "startHeapBytes": 20868936,
+          "endHeapBytes": 21155384,
+          "observedPeakHeapBytes": 21156008,
+          "observedPeakExternalBytes": 10462170,
+          "postGcHeapBytes": 20934760,
+          "postGcRssBytes": 106393600,
+          "postGcExternalBytes": 10462014,
+          "eventLoopUtilization": 1,
+          "eventLoopMeanMs": 14.512128,
+          "eventLoopP95Ms": 14.516223,
+          "eventLoopP99Ms": 14.516223,
+          "eventLoopMaxMs": 14.516223,
+          "coldImportMs": 81.76249999999999
+        },
+        {
+          "initMs": 20.27800000000002,
+          "storeInitMs": 12.454500000000053,
+          "startupAndShutdownMs": 40.4538,
+          "elapsedMs": 40.55169999999998,
+          "operations": 1,
+          "operationsPerSecond": 24.65987862407742,
+          "userCpuMs": 47,
+          "systemCpuMs": 0,
+          "normalizedCpuPercent": 14.487678691645486,
+          "startRssBytes": 105328640,
+          "endRssBytes": 106463232,
+          "processHighWaterRssBytes": 106598400,
+          "startHeapBytes": 20866816,
+          "endHeapBytes": 21153848,
+          "observedPeakHeapBytes": 21154472,
+          "observedPeakExternalBytes": 10462014,
+          "postGcHeapBytes": 20933232,
+          "postGcRssBytes": 106598400,
+          "postGcExternalBytes": 10462014,
+          "eventLoopUtilization": 1,
+          "eventLoopMeanMs": 21.929984,
+          "eventLoopP95Ms": 21.938175,
+          "eventLoopP99Ms": 21.938175,
+          "eventLoopMaxMs": 21.938175,
+          "coldImportMs": 94.61699999999999
+        }
+      ],
+      "metrics": {
+        "initMs": {
+          "min": 20.27800000000002,
+          "max": 65.16949999999997,
+          "median": 42.723749999999995,
+          "standardDeviation": 22.445749999999975
+        },
+        "storeInitMs": {
+          "min": 12.454500000000053,
+          "max": 55.32569999999987,
+          "median": 33.89009999999996,
+          "standardDeviation": 21.43559999999991
+        },
+        "startupAndShutdownMs": {
+          "min": 40.4538,
+          "max": 170.43689999999992,
+          "median": 105.44534999999996,
+          "standardDeviation": 64.99154999999996
+        },
+        "elapsedMs": {
+          "min": 40.55169999999998,
+          "max": 170.58820000000014,
+          "median": 105.56995000000006,
+          "standardDeviation": 65.01825000000008
+        },
+        "operations": {
+          "min": 1,
+          "max": 1,
+          "median": 1,
+          "standardDeviation": 0
+        },
+        "operationsPerSecond": {
+          "min": 5.8620701783593425,
+          "max": 24.65987862407742,
+          "median": 15.260974401218382,
+          "standardDeviation": 9.39890422285904
+        },
+        "userCpuMs": {
+          "min": 31,
+          "max": 47,
+          "median": 39,
+          "standardDeviation": 8
+        },
+        "systemCpuMs": {
+          "min": 0,
+          "max": 0,
+          "median": 0,
+          "standardDeviation": 0
+        },
+        "normalizedCpuPercent": {
+          "min": 2.2715521941142454,
+          "max": 14.487678691645486,
+          "median": 8.379615442879865,
+          "standardDeviation": 6.10806324876562
+        },
+        "startRssBytes": {
+          "min": 105132032,
+          "max": 105328640,
+          "median": 105230336,
+          "standardDeviation": 98304
+        },
+        "endRssBytes": {
+          "min": 106364928,
+          "max": 106463232,
+          "median": 106414080,
+          "standardDeviation": 49152
+        },
+        "processHighWaterRssBytes": {
+          "min": 106397696,
+          "max": 106598400,
+          "median": 106498048,
+          "standardDeviation": 100352
+        },
+        "startHeapBytes": {
+          "min": 20866816,
+          "max": 20868936,
+          "median": 20867876,
+          "standardDeviation": 1060
+        },
+        "endHeapBytes": {
+          "min": 21153848,
+          "max": 21155384,
+          "median": 21154616,
+          "standardDeviation": 768
+        },
+        "observedPeakHeapBytes": {
+          "min": 21154472,
+          "max": 21156008,
+          "median": 21155240,
+          "standardDeviation": 768
+        },
+        "observedPeakExternalBytes": {
+          "min": 10462014,
+          "max": 10462170,
+          "median": 10462092,
+          "standardDeviation": 78
+        },
+        "postGcHeapBytes": {
+          "min": 20933232,
+          "max": 20934760,
+          "median": 20933996,
+          "standardDeviation": 764
+        },
+        "postGcRssBytes": {
+          "min": 106393600,
+          "max": 106598400,
+          "median": 106496000,
+          "standardDeviation": 102400
+        },
+        "postGcExternalBytes": {
+          "min": 10462014,
+          "max": 10462014,
+          "median": 10462014,
+          "standardDeviation": 0
+        },
+        "eventLoopUtilization": {
+          "min": 1,
+          "max": 1,
+          "median": 1,
+          "standardDeviation": 0
+        },
+        "eventLoopMeanMs": {
+          "min": 14.512128,
+          "max": 21.929984,
+          "median": 18.221056,
+          "standardDeviation": 3.7089280000000002
+        },
+        "eventLoopP95Ms": {
+          "min": 14.516223,
+          "max": 21.938175,
+          "median": 18.227199,
+          "standardDeviation": 3.7109760000000005
+        },
+        "eventLoopP99Ms": {
+          "min": 14.516223,
+          "max": 21.938175,
+          "median": 18.227199,
+          "standardDeviation": 3.7109760000000005
+        },
+        "eventLoopMaxMs": {
+          "min": 14.516223,
+          "max": 21.938175,
+          "median": 18.227199,
+          "standardDeviation": 3.7109760000000005
+        },
+        "coldImportMs": {
+          "min": 81.76249999999999,
+          "max": 94.61699999999999,
+          "median": 88.18974999999999,
+          "standardDeviation": 6.427250000000001
+        }
+      }
+    },
+    {
+      "id": "footprint/installed-package/tracernest-logger",
+      "category": "footprint",
+      "workload": "installed-package",
+      "operations": 1,
+      "target": "tracernest-logger",
+      "status": "passed",
+      "samples": [
+        {
+          "directDependencies": 0,
+          "resolvedProductionDependencies": 0,
+          "transitiveOnlyDependencies": 0,
+          "manifestBytes": 2533,
+          "elapsedMs": 0.19870000000003074,
+          "operations": 1,
+          "operationsPerSecond": 5032.712632107928,
+          "userCpuMs": 0,
+          "systemCpuMs": 0,
+          "normalizedCpuPercent": 0,
+          "startRssBytes": 104751104,
+          "endRssBytes": 104755200,
+          "processHighWaterRssBytes": 104775680,
+          "startHeapBytes": 20867096,
+          "endHeapBytes": 20891120,
+          "observedPeakHeapBytes": 20891744,
+          "observedPeakExternalBytes": 10461940,
+          "postGcHeapBytes": 20847928,
+          "postGcRssBytes": 104775680,
+          "postGcExternalBytes": 10461940,
+          "eventLoopUtilization": 1,
+          "coldImportMs": 81.32300000000001,
+          "compressedBytes": 553832,
+          "unpackedBytes": 2387023
+        },
+        {
+          "directDependencies": 0,
+          "resolvedProductionDependencies": 0,
+          "transitiveOnlyDependencies": 0,
+          "manifestBytes": 2533,
+          "elapsedMs": 0.26499999999987267,
+          "operations": 1,
+          "operationsPerSecond": 3773.5849056621905,
+          "userCpuMs": 0,
+          "systemCpuMs": 0,
+          "normalizedCpuPercent": 0,
+          "startRssBytes": 104316928,
+          "endRssBytes": 104321024,
+          "processHighWaterRssBytes": 104554496,
+          "startHeapBytes": 20872728,
+          "endHeapBytes": 20896752,
+          "observedPeakHeapBytes": 20897376,
+          "observedPeakExternalBytes": 10462170,
+          "postGcHeapBytes": 20853080,
+          "postGcRssBytes": 104554496,
+          "postGcExternalBytes": 10461940,
+          "eventLoopUtilization": 1,
+          "coldImportMs": 92.99959999999999,
+          "compressedBytes": 553832,
+          "unpackedBytes": 2387023
+        }
+      ],
+      "metrics": {
+        "directDependencies": {
+          "min": 0,
+          "max": 0,
+          "median": 0,
+          "standardDeviation": 0
+        },
+        "resolvedProductionDependencies": {
+          "min": 0,
+          "max": 0,
+          "median": 0,
+          "standardDeviation": 0
+        },
+        "transitiveOnlyDependencies": {
+          "min": 0,
+          "max": 0,
+          "median": 0,
+          "standardDeviation": 0
+        },
+        "manifestBytes": {
+          "min": 2533,
+          "max": 2533,
+          "median": 2533,
+          "standardDeviation": 0
+        },
+        "elapsedMs": {
+          "min": 0.19870000000003074,
+          "max": 0.26499999999987267,
+          "median": 0.2318499999999517,
+          "standardDeviation": 0.033149999999920965
+        },
+        "operations": {
+          "min": 1,
+          "max": 1,
+          "median": 1,
+          "standardDeviation": 0
+        },
+        "operationsPerSecond": {
+          "min": 3773.5849056621905,
+          "max": 5032.712632107928,
+          "median": 4403.148768885059,
+          "standardDeviation": 629.5638632228686
+        },
+        "userCpuMs": {
+          "min": 0,
+          "max": 0,
+          "median": 0,
+          "standardDeviation": 0
+        },
+        "systemCpuMs": {
+          "min": 0,
+          "max": 0,
+          "median": 0,
+          "standardDeviation": 0
+        },
+        "normalizedCpuPercent": {
+          "min": 0,
+          "max": 0,
+          "median": 0,
+          "standardDeviation": 0
+        },
+        "startRssBytes": {
+          "min": 104316928,
+          "max": 104751104,
+          "median": 104534016,
+          "standardDeviation": 217088
+        },
+        "endRssBytes": {
+          "min": 104321024,
+          "max": 104755200,
+          "median": 104538112,
+          "standardDeviation": 217088
+        },
+        "processHighWaterRssBytes": {
+          "min": 104554496,
+          "max": 104775680,
+          "median": 104665088,
+          "standardDeviation": 110592
+        },
+        "startHeapBytes": {
+          "min": 20867096,
+          "max": 20872728,
+          "median": 20869912,
+          "standardDeviation": 2816
+        },
+        "endHeapBytes": {
+          "min": 20891120,
+          "max": 20896752,
+          "median": 20893936,
+          "standardDeviation": 2816
+        },
+        "observedPeakHeapBytes": {
+          "min": 20891744,
+          "max": 20897376,
+          "median": 20894560,
+          "standardDeviation": 2816
+        },
+        "observedPeakExternalBytes": {
+          "min": 10461940,
+          "max": 10462170,
+          "median": 10462055,
+          "standardDeviation": 115
+        },
+        "postGcHeapBytes": {
+          "min": 20847928,
+          "max": 20853080,
+          "median": 20850504,
+          "standardDeviation": 2576
+        },
+        "postGcRssBytes": {
+          "min": 104554496,
+          "max": 104775680,
+          "median": 104665088,
+          "standardDeviation": 110592
+        },
+        "postGcExternalBytes": {
+          "min": 10461940,
+          "max": 10461940,
+          "median": 10461940,
+          "standardDeviation": 0
+        },
+        "eventLoopUtilization": {
+          "min": 1,
+          "max": 1,
+          "median": 1,
+          "standardDeviation": 0
+        },
+        "coldImportMs": {
+          "min": 81.32300000000001,
+          "max": 92.99959999999999,
+          "median": 87.1613,
+          "standardDeviation": 5.83829999999999
+        },
+        "compressedBytes": {
+          "min": 553832,
+          "max": 553832,
+          "median": 553832,
+          "standardDeviation": 0
+        },
+        "unpackedBytes": {
+          "min": 2387023,
+          "max": 2387023,
+          "median": 2387023,
+          "standardDeviation": 0
+        }
+      }
+    },
+    {
+      "id": "http/express-mixed-1/application",
+      "category": "http",
+      "workload": "express-mixed-1",
+      "operations": 100,
+      "parameters": {
+        "framework": "express",
+        "concurrency": 1,
+        "variant": "mixed",
+        "bytes": 256
+      },
+      "target": "application",
+      "status": "passed",
+      "samples": [
+        {
+          "latencyMeanMs": 0.6074269999999865,
+          "latencyP50Ms": 0.5035000000000309,
+          "latencyP90Ms": 0.8619999999998527,
+          "latencyP95Ms": 0.939600000000155,
+          "latencyP99Ms": 1.2069000000001324,
+          "latencyMaxMs": 3.447400000000016,
+          "unexpectedErrorRate": 0,
+          "httpFailureRate": 0.05,
+          "maxDispatchLagMs": 0,
+          "sloExceeded": 0,
+          "elapsedMs": 64.5942,
+          "operations": 100,
+          "operationsPerSecond": 1548.1266119868346,
+          "userCpuMs": 47,
+          "systemCpuMs": 16,
+          "normalizedCpuPercent": 12.191497069396323,
+          "startRssBytes": 109137920,
+          "endRssBytes": 109637632,
+          "processHighWaterRssBytes": 109715456,
+          "startHeapBytes": 22483696,
+          "endHeapBytes": 27490208,
+          "observedPeakHeapBytes": 27490432,
+          "observedPeakExternalBytes": 10669186,
+          "postGcHeapBytes": 22477160,
+          "postGcRssBytes": 109715456,
+          "postGcExternalBytes": 10669186,
+          "eventLoopUtilization": 1,
+          "eventLoopMeanMs": 11.429888,
+          "eventLoopP95Ms": 18.743295,
+          "eventLoopP99Ms": 18.743295,
+          "eventLoopMaxMs": 18.743295
+        },
+        {
+          "latencyMeanMs": 0.6296830000000091,
+          "latencyP50Ms": 0.5492000000001553,
+          "latencyP90Ms": 0.8959999999999582,
+          "latencyP95Ms": 1.0078000000000884,
+          "latencyP99Ms": 1.2419999999999618,
+          "latencyMaxMs": 2.6229000000000724,
+          "unexpectedErrorRate": 0,
+          "httpFailureRate": 0.05,
+          "maxDispatchLagMs": 0,
+          "sloExceeded": 0,
+          "elapsedMs": 67.04729999999995,
+          "operations": 100,
+          "operationsPerSecond": 1491.4843699895457,
+          "userCpuMs": 47,
+          "systemCpuMs": 32,
+          "normalizedCpuPercent": 14.728408153646765,
+          "startRssBytes": 111972352,
+          "endRssBytes": 112136192,
+          "processHighWaterRssBytes": 112488448,
+          "startHeapBytes": 22415600,
+          "endHeapBytes": 27421536,
+          "observedPeakHeapBytes": 27421760,
+          "observedPeakExternalBytes": 10669186,
+          "postGcHeapBytes": 22407504,
+          "postGcRssBytes": 112201728,
+          "postGcExternalBytes": 10669186,
+          "eventLoopUtilization": 1,
+          "eventLoopMeanMs": 11.575978666666666,
+          "eventLoopP95Ms": 19.595263,
+          "eventLoopP99Ms": 19.595263,
+          "eventLoopMaxMs": 19.595263
+        }
+      ],
+      "metrics": {
+        "latencyMeanMs": {
+          "min": 0.6074269999999865,
+          "max": 0.6296830000000091,
+          "median": 0.6185549999999977,
+          "standardDeviation": 0.011128000000011296
+        },
+        "latencyP50Ms": {
+          "min": 0.5035000000000309,
+          "max": 0.5492000000001553,
+          "median": 0.5263500000000931,
+          "standardDeviation": 0.02285000000006221
+        },
+        "latencyP90Ms": {
+          "min": 0.8619999999998527,
+          "max": 0.8959999999999582,
+          "median": 0.8789999999999054,
+          "standardDeviation": 0.01700000000005275
+        },
+        "latencyP95Ms": {
+          "min": 0.939600000000155,
+          "max": 1.0078000000000884,
+          "median": 0.9737000000001217,
+          "standardDeviation": 0.03409999999996671
+        },
+        "latencyP99Ms": {
+          "min": 1.2069000000001324,
+          "max": 1.2419999999999618,
+          "median": 1.2244500000000471,
+          "standardDeviation": 0.01754999999991469
+        },
+        "latencyMaxMs": {
+          "min": 2.6229000000000724,
+          "max": 3.447400000000016,
+          "median": 3.035150000000044,
+          "standardDeviation": 0.4122499999999718
+        },
+        "unexpectedErrorRate": {
+          "min": 0,
+          "max": 0,
+          "median": 0,
+          "standardDeviation": 0
+        },
+        "httpFailureRate": {
+          "min": 0.05,
+          "max": 0.05,
+          "median": 0.05,
+          "standardDeviation": 0
+        },
+        "maxDispatchLagMs": {
+          "min": 0,
+          "max": 0,
+          "median": 0,
+          "standardDeviation": 0
+        },
+        "sloExceeded": {
+          "min": 0,
+          "max": 0,
+          "median": 0,
+          "standardDeviation": 0
+        },
+        "elapsedMs": {
+          "min": 64.5942,
+          "max": 67.04729999999995,
+          "median": 65.82074999999998,
+          "standardDeviation": 1.2265499999999747
+        },
+        "operations": {
+          "min": 100,
+          "max": 100,
+          "median": 100,
+          "standardDeviation": 0
+        },
+        "operationsPerSecond": {
+          "min": 1491.4843699895457,
+          "max": 1548.1266119868346,
+          "median": 1519.8054909881903,
+          "standardDeviation": 28.32112099864446
+        },
+        "userCpuMs": {
+          "min": 47,
+          "max": 47,
+          "median": 47,
+          "standardDeviation": 0
+        },
+        "systemCpuMs": {
+          "min": 16,
+          "max": 32,
+          "median": 24,
+          "standardDeviation": 8
+        },
+        "normalizedCpuPercent": {
+          "min": 12.191497069396323,
+          "max": 14.728408153646765,
+          "median": 13.459952611521544,
+          "standardDeviation": 1.2684555421252206
+        },
+        "startRssBytes": {
+          "min": 109137920,
+          "max": 111972352,
+          "median": 110555136,
+          "standardDeviation": 1417216
+        },
+        "endRssBytes": {
+          "min": 109637632,
+          "max": 112136192,
+          "median": 110886912,
+          "standardDeviation": 1249280
+        },
+        "processHighWaterRssBytes": {
+          "min": 109715456,
+          "max": 112488448,
+          "median": 111101952,
+          "standardDeviation": 1386496
+        },
+        "startHeapBytes": {
+          "min": 22415600,
+          "max": 22483696,
+          "median": 22449648,
+          "standardDeviation": 34048
+        },
+        "endHeapBytes": {
+          "min": 27421536,
+          "max": 27490208,
+          "median": 27455872,
+          "standardDeviation": 34336
+        },
+        "observedPeakHeapBytes": {
+          "min": 27421760,
+          "max": 27490432,
+          "median": 27456096,
+          "standardDeviation": 34336
+        },
+        "observedPeakExternalBytes": {
+          "min": 10669186,
+          "max": 10669186,
+          "median": 10669186,
+          "standardDeviation": 0
+        },
+        "postGcHeapBytes": {
+          "min": 22407504,
+          "max": 22477160,
+          "median": 22442332,
+          "standardDeviation": 34828
+        },
+        "postGcRssBytes": {
+          "min": 109715456,
+          "max": 112201728,
+          "median": 110958592,
+          "standardDeviation": 1243136
+        },
+        "postGcExternalBytes": {
+          "min": 10669186,
+          "max": 10669186,
+          "median": 10669186,
+          "standardDeviation": 0
+        },
+        "eventLoopUtilization": {
+          "min": 1,
+          "max": 1,
+          "median": 1,
+          "standardDeviation": 0
+        },
+        "eventLoopMeanMs": {
+          "min": 11.429888,
+          "max": 11.575978666666666,
+          "median": 11.502933333333333,
+          "standardDeviation": 0.07304533333333296
+        },
+        "eventLoopP95Ms": {
+          "min": 18.743295,
+          "max": 19.595263,
+          "median": 19.169279,
+          "standardDeviation": 0.4259839999999997
+        },
+        "eventLoopP99Ms": {
+          "min": 18.743295,
+          "max": 19.595263,
+          "median": 19.169279,
+          "standardDeviation": 0.4259839999999997
+        },
+        "eventLoopMaxMs": {
+          "min": 18.743295,
+          "max": 19.595263,
+          "median": 19.169279,
+          "standardDeviation": 0.4259839999999997
+        }
+      }
+    },
+    {
+      "id": "http/express-mixed-1/tracernest-logger",
+      "category": "http",
+      "workload": "express-mixed-1",
+      "operations": 100,
+      "parameters": {
+        "framework": "express",
+        "concurrency": 1,
+        "variant": "mixed",
+        "bytes": 256
+      },
+      "target": "tracernest-logger",
+      "baseline": "http/express-mixed-1/application",
+      "status": "passed",
+      "samples": [
+        {
+          "latencyMeanMs": 0.9300920000000041,
+          "latencyP50Ms": 0.8589999999999236,
+          "latencyP90Ms": 1.2992999999999029,
+          "latencyP95Ms": 1.4192000000000462,
+          "latencyP99Ms": 1.7299000000000433,
+          "latencyMaxMs": 2.8118999999999232,
+          "unexpectedErrorRate": 0,
+          "httpFailureRate": 0.05,
+          "maxDispatchLagMs": 0,
+          "sloExceeded": 0,
+          "elapsedMs": 97.99929999999995,
+          "operations": 100,
+          "operationsPerSecond": 1020.4154519471062,
+          "userCpuMs": 62,
+          "systemCpuMs": 63,
+          "normalizedCpuPercent": 15.943991436673535,
+          "startRssBytes": 113516544,
+          "endRssBytes": 114409472,
+          "processHighWaterRssBytes": 114683904,
+          "startHeapBytes": 22977800,
+          "endHeapBytes": 29471528,
+          "observedPeakHeapBytes": 29471752,
+          "observedPeakExternalBytes": 10669586,
+          "postGcHeapBytes": 23190656,
+          "postGcRssBytes": 114683904,
+          "postGcExternalBytes": 10669586,
+          "eventLoopUtilization": 1,
+          "eventLoopMeanMs": 11.22304,
+          "eventLoopP95Ms": 20.955135,
+          "eventLoopP99Ms": 20.955135,
+          "eventLoopMaxMs": 20.955135
+        },
+        {
+          "latencyMeanMs": 0.8365140000000065,
+          "latencyP50Ms": 0.7207000000000789,
+          "latencyP90Ms": 1.1684999999999945,
+          "latencyP95Ms": 1.4557000000002063,
+          "latencyP99Ms": 2.388300000000072,
+          "latencyMaxMs": 3.432299999999941,
+          "unexpectedErrorRate": 0,
+          "httpFailureRate": 0.05,
+          "maxDispatchLagMs": 0,
+          "sloExceeded": 0,
+          "elapsedMs": 88.15779999999995,
+          "operations": 100,
+          "operationsPerSecond": 1134.329577189994,
+          "userCpuMs": 94,
+          "systemCpuMs": 0,
+          "normalizedCpuPercent": 13.32837253198243,
+          "startRssBytes": 113614848,
+          "endRssBytes": 114229248,
+          "processHighWaterRssBytes": 114573312,
+          "startHeapBytes": 22974064,
+          "endHeapBytes": 29463824,
+          "observedPeakHeapBytes": 29464048,
+          "observedPeakExternalBytes": 10669586,
+          "postGcHeapBytes": 23181816,
+          "postGcRssBytes": 114520064,
+          "postGcExternalBytes": 10669586,
+          "eventLoopUtilization": 1,
+          "eventLoopMeanMs": 12.159488,
+          "eventLoopP95Ms": 25.329663,
+          "eventLoopP99Ms": 25.329663,
+          "eventLoopMaxMs": 25.329663
+        }
+      ],
+      "metrics": {
+        "latencyMeanMs": {
+          "min": 0.8365140000000065,
+          "max": 0.9300920000000041,
+          "median": 0.8833030000000053,
+          "standardDeviation": 0.046788999999998804
+        },
+        "latencyP50Ms": {
+          "min": 0.7207000000000789,
+          "max": 0.8589999999999236,
+          "median": 0.7898500000000013,
+          "standardDeviation": 0.06914999999992233
+        },
+        "latencyP90Ms": {
+          "min": 1.1684999999999945,
+          "max": 1.2992999999999029,
+          "median": 1.2338999999999487,
+          "standardDeviation": 0.06539999999995416
+        },
+        "latencyP95Ms": {
+          "min": 1.4192000000000462,
+          "max": 1.4557000000002063,
+          "median": 1.4374500000001262,
+          "standardDeviation": 0.018250000000080036
+        },
+        "latencyP99Ms": {
+          "min": 1.7299000000000433,
+          "max": 2.388300000000072,
+          "median": 2.0591000000000577,
+          "standardDeviation": 0.32920000000001437
+        },
+        "latencyMaxMs": {
+          "min": 2.8118999999999232,
+          "max": 3.432299999999941,
+          "median": 3.122099999999932,
+          "standardDeviation": 0.3102000000000089
+        },
+        "unexpectedErrorRate": {
+          "min": 0,
+          "max": 0,
+          "median": 0,
+          "standardDeviation": 0
+        },
+        "httpFailureRate": {
+          "min": 0.05,
+          "max": 0.05,
+          "median": 0.05,
+          "standardDeviation": 0
+        },
+        "maxDispatchLagMs": {
+          "min": 0,
+          "max": 0,
+          "median": 0,
+          "standardDeviation": 0
+        },
+        "sloExceeded": {
+          "min": 0,
+          "max": 0,
+          "median": 0,
+          "standardDeviation": 0
+        },
+        "elapsedMs": {
+          "min": 88.15779999999995,
+          "max": 97.99929999999995,
+          "median": 93.07854999999995,
+          "standardDeviation": 4.920749999999998
+        },
+        "operations": {
+          "min": 100,
+          "max": 100,
+          "median": 100,
+          "standardDeviation": 0
+        },
+        "operationsPerSecond": {
+          "min": 1020.4154519471062,
+          "max": 1134.329577189994,
+          "median": 1077.3725145685503,
+          "standardDeviation": 56.957062621443924
+        },
+        "userCpuMs": {
+          "min": 62,
+          "max": 94,
+          "median": 78,
+          "standardDeviation": 16
+        },
+        "systemCpuMs": {
+          "min": 0,
+          "max": 63,
+          "median": 31.5,
+          "standardDeviation": 31.5
+        },
+        "normalizedCpuPercent": {
+          "min": 13.32837253198243,
+          "max": 15.943991436673535,
+          "median": 14.636181984327983,
+          "standardDeviation": 1.3078094523455528
+        },
+        "startRssBytes": {
+          "min": 113516544,
+          "max": 113614848,
+          "median": 113565696,
+          "standardDeviation": 49152
+        },
+        "endRssBytes": {
+          "min": 114229248,
+          "max": 114409472,
+          "median": 114319360,
+          "standardDeviation": 90112
+        },
+        "processHighWaterRssBytes": {
+          "min": 114573312,
+          "max": 114683904,
+          "median": 114628608,
+          "standardDeviation": 55296
+        },
+        "startHeapBytes": {
+          "min": 22974064,
+          "max": 22977800,
+          "median": 22975932,
+          "standardDeviation": 1868
+        },
+        "endHeapBytes": {
+          "min": 29463824,
+          "max": 29471528,
+          "median": 29467676,
+          "standardDeviation": 3852
+        },
+        "observedPeakHeapBytes": {
+          "min": 29464048,
+          "max": 29471752,
+          "median": 29467900,
+          "standardDeviation": 3852
+        },
+        "observedPeakExternalBytes": {
+          "min": 10669586,
+          "max": 10669586,
+          "median": 10669586,
+          "standardDeviation": 0
+        },
+        "postGcHeapBytes": {
+          "min": 23181816,
+          "max": 23190656,
+          "median": 23186236,
+          "standardDeviation": 4420
+        },
+        "postGcRssBytes": {
+          "min": 114520064,
+          "max": 114683904,
+          "median": 114601984,
+          "standardDeviation": 81920
+        },
+        "postGcExternalBytes": {
+          "min": 10669586,
+          "max": 10669586,
+          "median": 10669586,
+          "standardDeviation": 0
+        },
+        "eventLoopUtilization": {
+          "min": 1,
+          "max": 1,
+          "median": 1,
+          "standardDeviation": 0
+        },
+        "eventLoopMeanMs": {
+          "min": 11.22304,
+          "max": 12.159488,
+          "median": 11.691264,
+          "standardDeviation": 0.4682240000000002
+        },
+        "eventLoopP95Ms": {
+          "min": 20.955135,
+          "max": 25.329663,
+          "median": 23.142398999999997,
+          "standardDeviation": 2.1872640000000008
+        },
+        "eventLoopP99Ms": {
+          "min": 20.955135,
+          "max": 25.329663,
+          "median": 23.142398999999997,
+          "standardDeviation": 2.1872640000000008
+        },
+        "eventLoopMaxMs": {
+          "min": 20.955135,
+          "max": 25.329663,
+          "median": 23.142398999999997,
+          "standardDeviation": 2.1872640000000008
+        }
+      }
+    }
+  ]
+}

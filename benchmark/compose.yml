@@ -1,0 +1,32 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: benchmark
+      MYSQL_USER: benchmark
+      MYSQL_PASSWORD: benchmark-local
+      MYSQL_ROOT_PASSWORD: benchmark-root-local
+    ports: ["127.0.0.1:3306:3306"]
+    healthcheck:
+      test: ["CMD-SHELL", "mysql -h 127.0.0.1 -ubenchmark -pbenchmark-local -e 'SELECT 1' benchmark"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  postgres:
+    image: postgres:17
+    environment: &postgres
+      POSTGRES_DB: benchmark
+      POSTGRES_USER: benchmark
+      POSTGRES_PASSWORD: benchmark-local
+    ports: ["127.0.0.1:5432:5432"]
+    healthcheck: &ready
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "benchmark", "-d", "benchmark"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  timescale:
+    image: timescale/timescaledb:2.19.3-pg17
+    environment: *postgres
+    ports: ["127.0.0.1:5433:5432"]
+    healthcheck: *ready
+

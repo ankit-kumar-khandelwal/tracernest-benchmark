@@ -1,0 +1,798 @@
+{
+  "schemaVersion": 1,
+  "id": "c7d344d1-1247-4805-a112-54ca4e630c71",
+  "generatedAt": "2026-12-02T06:45:07.102Z",
+  "environment": {
+    "node": "v24.13.1",
+    "v8": "13.6.233.17-node.40",
+    "platform": "win32",
+    "release": "10.0.26300",
+    "arch": "x64",
+    "cpu": "Intel(R) Core(TM) i7-8565U CPU @ 1.80GHz",
+    "logicalCpus": 8,
+    "availableParallelism": 8,
+    "memoryBytes": 34095218688,
+    "runner": "local",
+    "runnerImage": null,
+    "commit": null
+  },
+  "settings": {
+    "iterations": 20000,
+    "samples": 7,
+    "warmup": 5000
+  },
+  "versions": {
+    "tracernest-logger": "2.0.1",
+    "pino": "10.4.0",
+    "winston": "3.19.0",
+    "bunyan": "1.8.15",
+    "log4js": "6.9.1",
+    "roarr": "7.21.7",
+    "bole": "6.0.15",
+    "tslog": "5.5.0",
+    "loglevel": "1.9.2",
+    "signale": "1.4.0"
+  },
+  "results": [
+    {
+      "name": "tracernest-logger",
+      "scenario": "message",
+      "output": "In-memory ring buffer",
+      "samples": [
+        {
+          "elapsedMs": 77.01209999999998,
+          "opsPerSecond": 259699.44982671563
+        },
+        {
+          "elapsedMs": 73.55259999999998,
+          "opsPerSecond": 271914.2491223968
+        },
+        {
+          "elapsedMs": 68.69150000000002,
+          "opsPerSecond": 291156.8389101999
+        },
+        {
+          "elapsedMs": 68.214,
+          "opsPerSecond": 293194.9453191427
+        },
+        {
+          "elapsedMs": 79.91059999999999,
+          "opsPerSecond": 250279.6875508381
+        },
+        {
+          "elapsedMs": 93.00400000000002,
+          "opsPerSecond": 215044.51421444234
+        },
+        {
+          "elapsedMs": 73.42309999999998,
+          "opsPerSecond": 272393.837906599
+        }
+      ],
+      "medianOpsPerSecond": 271914.2491223968,
+      "minOpsPerSecond": 215044.51421444234,
+      "maxOpsPerSecond": 293194.9453191427
+    },
+    {
+      "name": "pino",
+      "scenario": "message",
+      "output": "JSON serialization",
+      "samples": [
+        {
+          "elapsedMs": 31.93980000000002,
+          "opsPerSecond": 626177.9973575284
+        },
+        {
+          "elapsedMs": 27.842300000000023,
+          "opsPerSecond": 718331.459685442
+        },
+        {
+          "elapsedMs": 27.715499999999963,
+          "opsPerSecond": 721617.8672583943
+        },
+        {
+          "elapsedMs": 22.926600000000008,
+          "opsPerSecond": 872349.1490234048
+        },
+        {
+          "elapsedMs": 24.69599999999997,
+          "opsPerSecond": 809847.7486232598
+        },
+        {
+          "elapsedMs": 24.17149999999998,
+          "opsPerSecond": 827420.722752002
+        },
+        {
+          "elapsedMs": 30.235299999999995,
+          "opsPerSecond": 661478.4705294806
+        }
+      ],
+      "medianOpsPerSecond": 721617.8672583943,
+      "minOpsPerSecond": 626177.9973575284,
+      "maxOpsPerSecond": 872349.1490234048
+    },
+    {
+      "name": "winston",
+      "scenario": "message",
+      "output": "JSON serialization",
+      "samples": [
+        {
+          "elapsedMs": 167.4374,
+          "opsPerSecond": 119447.62639649207
+        },
+        {
+          "elapsedMs": 118.26849999999996,
+          "opsPerSecond": 169106.73594405956
+        },
+        {
+          "elapsedMs": 186.23669999999998,
+          "opsPerSecond": 107390.21900624313
+        },
+        {
+          "elapsedMs": 178.65519999999992,
+          "opsPerSecond": 111947.48319668282
+        },
+        {
+          "elapsedMs": 194.3538000000001,
+          "opsPerSecond": 102905.11428127461
+        },
+        {
+          "elapsedMs": 242.89419999999996,
+          "opsPerSecond": 82340.37700365017
+        },
+        {
+          "elapsedMs": 150.57629999999995,
+          "opsPerSecond": 132823.0272625905
+        }
+      ],
+      "medianOpsPerSecond": 111947.48319668282,
+      "minOpsPerSecond": 82340.37700365017,
+      "maxOpsPerSecond": 169106.73594405956
+    },
+    {
+      "name": "bunyan",
+      "scenario": "message",
+      "output": "JSON serialization",
+      "samples": [
+        {
+          "elapsedMs": 138.28009999999998,
+          "opsPerSecond": 144633.971193252
+        },
+        {
+          "elapsedMs": 141.00960000000003,
+          "opsPerSecond": 141834.3148267919
+        },
+        {
+          "elapsedMs": 134.76869999999997,
+          "opsPerSecond": 148402.41094556826
+        },
+        {
+          "elapsedMs": 166.87789999999995,
+          "opsPerSecond": 119848.10451234109
+        },
+        {
+          "elapsedMs": 128.8574000000001,
+          "opsPerSecond": 155210.33328314853
+        },
+        {
+          "elapsedMs": 131.3243,
+          "opsPerSecond": 152294.73905438674
+        },
+        {
+          "elapsedMs": 131.0734,
+          "opsPerSecond": 152586.26082790253
+        }
+      ],
+      "medianOpsPerSecond": 148402.41094556826,
+      "minOpsPerSecond": 119848.10451234109,
+      "maxOpsPerSecond": 155210.33328314853
+    },
+    {
+      "name": "log4js",
+      "scenario": "message",
+      "output": "JSON serialization",
+      "samples": [
+        {
+          "elapsedMs": 144.32050000000004,
+          "opsPerSecond": 138580.45114865867
+        },
+        {
+          "elapsedMs": 112.36689999999999,
+          "opsPerSecond": 177988.35778151752
+        },
+        {
+          "elapsedMs": 108.92999999999995,
+          "opsPerSecond": 183604.14945377773
+        },
+        {
+          "elapsedMs": 154.3283,
+          "opsPerSecond": 129593.85932456976
+        },
+        {
+          "elapsedMs": 127.22320000000002,
+          "opsPerSecond": 157204.0319690119
+        },
+        {
+          "elapsedMs": 132.08900000000006,
+          "opsPerSecond": 151413.0624048936
+        },
+        {
+          "elapsedMs": 142.95399999999995,
+          "opsPerSecond": 139905.1443121564
+        }
+      ],
+      "medianOpsPerSecond": 151413.0624048936,
+      "minOpsPerSecond": 129593.85932456976,
+      "maxOpsPerSecond": 183604.14945377773
+    },
+    {
+      "name": "roarr",
+      "scenario": "message",
+      "output": "JSON serialization",
+      "samples": [
+        {
+          "elapsedMs": 43.00819999999999,
+          "opsPerSecond": 465027.5993880238
+        },
+        {
+          "elapsedMs": 32.50920000000002,
+          "opsPerSecond": 615210.4634995628
+        },
+        {
+          "elapsedMs": 28.45179999999999,
+          "opsPerSecond": 702943.2232758562
+        },
+        {
+          "elapsedMs": 38.76089999999999,
+          "opsPerSecond": 515983.8909829236
+        },
+        {
+          "elapsedMs": 50.56690000000003,
+          "opsPerSecond": 395515.6436324945
+        },
+        {
+          "elapsedMs": 38.177099999999996,
+          "opsPerSecond": 523874.25970018684
+        },
+        {
+          "elapsedMs": 39.793499999999995,
+          "opsPerSecond": 502594.64485405915
+        }
+      ],
+      "medianOpsPerSecond": 515983.8909829236,
+      "minOpsPerSecond": 395515.6436324945,
+      "maxOpsPerSecond": 702943.2232758562
+    },
+    {
+      "name": "bole",
+      "scenario": "message",
+      "output": "JSON serialization",
+      "samples": [
+        {
+          "elapsedMs": 63.906000000000006,
+          "opsPerSecond": 312959.65949989046
+        },
+        {
+          "elapsedMs": 51.29559999999998,
+          "opsPerSecond": 389896.98921544943
+        },
+        {
+          "elapsedMs": 69.726,
+          "opsPerSecond": 286837.0478731033
+        },
+        {
+          "elapsedMs": 71.48419999999999,
+          "opsPerSecond": 279782.1056960839
+        },
+        {
+          "elapsedMs": 68.81700000000001,
+          "opsPerSecond": 290625.8627955301
+        },
+        {
+          "elapsedMs": 64.04599999999994,
+          "opsPerSecond": 312275.5519470384
+        },
+        {
+          "elapsedMs": 89.61850000000004,
+          "opsPerSecond": 223168.20745716555
+        }
+      ],
+      "medianOpsPerSecond": 290625.8627955301,
+      "minOpsPerSecond": 223168.20745716555,
+      "maxOpsPerSecond": 389896.98921544943
+    },
+    {
+      "name": "tslog",
+      "scenario": "message",
+      "output": "JSON serialization",
+      "samples": [
+        {
+          "elapsedMs": 2849.858,
+          "opsPerSecond": 7017.8935231158885
+        },
+        {
+          "elapsedMs": 2561.8482000000004,
+          "opsPerSecond": 7806.863810275721
+        },
+        {
+          "elapsedMs": 2483.0096999999996,
+          "opsPerSecond": 8054.7409863118955
+        },
+        {
+          "elapsedMs": 2500.4857999999986,
+          "opsPerSecond": 7998.445742023415
+        },
+        {
+          "elapsedMs": 2523.5005,
+          "opsPerSecond": 7925.498726867698
+        },
+        {
+          "elapsedMs": 2817.6202999999987,
+          "opsPerSecond": 7098.188496157559
+        },
+        {
+          "elapsedMs": 2485.3763000000035,
+          "opsPerSecond": 8047.071181937307
+        }
+      ],
+      "medianOpsPerSecond": 7925.498726867698,
+      "minOpsPerSecond": 7017.8935231158885,
+      "maxOpsPerSecond": 8054.7409863118955
+    },
+    {
+      "name": "loglevel",
+      "scenario": "message",
+      "output": "Console text",
+      "samples": [
+        {
+          "elapsedMs": 26.366299999999995,
+          "opsPerSecond": 758544.0505493757
+        },
+        {
+          "elapsedMs": 19.305499999999995,
+          "opsPerSecond": 1035974.2042423147
+        },
+        {
+          "elapsedMs": 17.984899999999982,
+          "opsPerSecond": 1112043.9924603428
+        },
+        {
+          "elapsedMs": 18.8459,
+          "opsPerSecond": 1061238.7840326012
+        },
+        {
+          "elapsedMs": 19.082299999999975,
+          "opsPerSecond": 1048091.6870607855
+        },
+        {
+          "elapsedMs": 18.7945,
+          "opsPerSecond": 1064141.1051105377
+        },
+        {
+          "elapsedMs": 20.125799999999998,
+          "opsPerSecond": 993749.3167973448
+        }
+      ],
+      "medianOpsPerSecond": 1048091.6870607855,
+      "minOpsPerSecond": 758544.0505493757,
+      "maxOpsPerSecond": 1112043.9924603428
+    },
+    {
+      "name": "signale",
+      "scenario": "message",
+      "output": "Formatted text",
+      "samples": [
+        {
+          "elapsedMs": 137.75830000000002,
+          "opsPerSecond": 145181.81481623973
+        },
+        {
+          "elapsedMs": 126.12369999999999,
+          "opsPerSecond": 158574.47886479704
+        },
+        {
+          "elapsedMs": 127.26730000000003,
+          "opsPerSecond": 157149.55844902812
+        },
+        {
+          "elapsedMs": 126.5965000000001,
+          "opsPerSecond": 157982.2506941344
+        },
+        {
+          "elapsedMs": 137.47140000000002,
+          "opsPerSecond": 145484.80629425464
+        },
+        {
+          "elapsedMs": 110.38589999999999,
+          "opsPerSecond": 181182.5604538261
+        },
+        {
+          "elapsedMs": 115.48019999999997,
+          "opsPerSecond": 173189.86285094765
+        }
+      ],
+      "medianOpsPerSecond": 157982.2506941344,
+      "minOpsPerSecond": 145181.81481623973,
+      "maxOpsPerSecond": 181182.5604538261
+    },
+    {
+      "name": "tracernest-logger",
+      "scenario": "structured",
+      "output": "In-memory ring buffer",
+      "samples": [
+        {
+          "elapsedMs": 105.94319999999999,
+          "opsPerSecond": 188780.4030839167
+        },
+        {
+          "elapsedMs": 103.62170000000003,
+          "opsPerSecond": 193009.76532907676
+        },
+        {
+          "elapsedMs": 70.815,
+          "opsPerSecond": 282426.0396808586
+        },
+        {
+          "elapsedMs": 76.8161,
+          "opsPerSecond": 260362.08555237768
+        },
+        {
+          "elapsedMs": 67.3866999999999,
+          "opsPerSecond": 296794.4713125888
+        },
+        {
+          "elapsedMs": 78.14409999999998,
+          "opsPerSecond": 255937.42841750055
+        },
+        {
+          "elapsedMs": 57.608100000000036,
+          "opsPerSecond": 347173.4009627116
+        }
+      ],
+      "medianOpsPerSecond": 260362.08555237768,
+      "minOpsPerSecond": 188780.4030839167,
+      "maxOpsPerSecond": 347173.4009627116
+    },
+    {
+      "name": "pino",
+      "scenario": "structured",
+      "output": "JSON serialization",
+      "samples": [
+        {
+          "elapsedMs": 52.49199999999999,
+          "opsPerSecond": 381010.4396860475
+        },
+        {
+          "elapsedMs": 43.828100000000006,
+          "opsPerSecond": 456328.2460339371
+        },
+        {
+          "elapsedMs": 42.905399999999986,
+          "opsPerSecond": 466141.79100998957
+        },
+        {
+          "elapsedMs": 40.64010000000002,
+          "opsPerSecond": 492124.7733150261
+        },
+        {
+          "elapsedMs": 42.229600000000005,
+          "opsPerSecond": 473601.4549036694
+        },
+        {
+          "elapsedMs": 42.42040000000003,
+          "opsPerSecond": 471471.2732553202
+        },
+        {
+          "elapsedMs": 42.428999999999974,
+          "opsPerSecond": 471375.7100096635
+        }
+      ],
+      "medianOpsPerSecond": 471375.7100096635,
+      "minOpsPerSecond": 381010.4396860475,
+      "maxOpsPerSecond": 492124.7733150261
+    },
+    {
+      "name": "winston",
+      "scenario": "structured",
+      "output": "JSON serialization",
+      "samples": [
+        {
+          "elapsedMs": 212.7533,
+          "opsPerSecond": 94005.59239269144
+        },
+        {
+          "elapsedMs": 153.54399999999998,
+          "opsPerSecond": 130255.82243526287
+        },
+        {
+          "elapsedMs": 170.7383000000001,
+          "opsPerSecond": 117138.33392976262
+        },
+        {
+          "elapsedMs": 245.1873999999999,
+          "opsPerSecond": 81570.26013571663
+        },
+        {
+          "elapsedMs": 122.57369999999992,
+          "opsPerSecond": 163167.1394434533
+        },
+        {
+          "elapsedMs": 171.16710000000012,
+          "opsPerSecond": 116844.88432648555
+        },
+        {
+          "elapsedMs": 156.09019999999987,
+          "opsPerSecond": 128131.04217945789
+        }
+      ],
+      "medianOpsPerSecond": 117138.33392976262,
+      "minOpsPerSecond": 81570.26013571663,
+      "maxOpsPerSecond": 163167.1394434533
+    },
+    {
+      "name": "bunyan",
+      "scenario": "structured",
+      "output": "JSON serialization",
+      "samples": [
+        {
+          "elapsedMs": 124.87579999999997,
+          "opsPerSecond": 160159.13411565736
+        },
+        {
+          "elapsedMs": 106.46640000000002,
+          "opsPerSecond": 187852.6934319184
+        },
+        {
+          "elapsedMs": 107.53249999999997,
+          "opsPerSecond": 185990.28200776514
+        },
+        {
+          "elapsedMs": 105.31539999999995,
+          "opsPerSecond": 189905.74977638607
+        },
+        {
+          "elapsedMs": 102.15200000000004,
+          "opsPerSecond": 195786.6708434489
+        },
+        {
+          "elapsedMs": 104.70609999999999,
+          "opsPerSecond": 191010.83891005398
+        },
+        {
+          "elapsedMs": 116.03870000000006,
+          "opsPerSecond": 172356.2914786187
+        }
+      ],
+      "medianOpsPerSecond": 187852.6934319184,
+      "minOpsPerSecond": 160159.13411565736,
+      "maxOpsPerSecond": 195786.6708434489
+    },
+    {
+      "name": "log4js",
+      "scenario": "structured",
+      "output": "JSON serialization",
+      "samples": [
+        {
+          "elapsedMs": 114.1583,
+          "opsPerSecond": 175195.32088336986
+        },
+        {
+          "elapsedMs": 98.7579,
+          "opsPerSecond": 202515.44433407352
+        },
+        {
+          "elapsedMs": 104.82009999999997,
+          "opsPerSecond": 190803.0997871592
+        },
+        {
+          "elapsedMs": 96.3578,
+          "opsPerSecond": 207559.7408824195
+        },
+        {
+          "elapsedMs": 99.78679999999997,
+          "opsPerSecond": 200427.31102710986
+        },
+        {
+          "elapsedMs": 95.3146999999999,
+          "opsPerSecond": 209831.2222563783
+        },
+        {
+          "elapsedMs": 97.32529999999997,
+          "opsPerSecond": 205496.41254637804
+        }
+      ],
+      "medianOpsPerSecond": 202515.44433407352,
+      "minOpsPerSecond": 175195.32088336986,
+      "maxOpsPerSecond": 209831.2222563783
+    },
+    {
+      "name": "roarr",
+      "scenario": "structured",
+      "output": "JSON serialization",
+      "samples": [
+        {
+          "elapsedMs": 40.4922,
+          "opsPerSecond": 493922.2862674787
+        },
+        {
+          "elapsedMs": 34.58939999999998,
+          "opsPerSecond": 578211.8221189153
+        },
+        {
+          "elapsedMs": 30.5856,
+          "opsPerSecond": 653902.4900606822
+        },
+        {
+          "elapsedMs": 32.06130000000002,
+          "opsPerSecond": 623805.0235018539
+        },
+        {
+          "elapsedMs": 35.227599999999995,
+          "opsPerSecond": 567736.6610271493
+        },
+        {
+          "elapsedMs": 36.40050000000002,
+          "opsPerSecond": 549443.0021565635
+        },
+        {
+          "elapsedMs": 33.985600000000034,
+          "opsPerSecond": 588484.5346264294
+        }
+      ],
+      "medianOpsPerSecond": 578211.8221189153,
+      "minOpsPerSecond": 493922.2862674787,
+      "maxOpsPerSecond": 653902.4900606822
+    },
+    {
+      "name": "bole",
+      "scenario": "structured",
+      "output": "JSON serialization",
+      "samples": [
+        {
+          "elapsedMs": 98.77409999999998,
+          "opsPerSecond": 202482.2296533201
+        },
+        {
+          "elapsedMs": 98.11009999999999,
+          "opsPerSecond": 203852.61048556675
+        },
+        {
+          "elapsedMs": 94.25829999999996,
+          "opsPerSecond": 212182.9059085514
+        },
+        {
+          "elapsedMs": 114.6481,
+          "opsPerSecond": 174446.8508418369
+        },
+        {
+          "elapsedMs": 118.36410000000001,
+          "opsPerSecond": 168970.1522674527
+        },
+        {
+          "elapsedMs": 124.49260000000004,
+          "opsPerSecond": 160652.1190817767
+        },
+        {
+          "elapsedMs": 136.48170000000005,
+          "opsPerSecond": 146539.79251430772
+        }
+      ],
+      "medianOpsPerSecond": 174446.8508418369,
+      "minOpsPerSecond": 146539.79251430772,
+      "maxOpsPerSecond": 212182.9059085514
+    },
+    {
+      "name": "tslog",
+      "scenario": "structured",
+      "output": "JSON serialization",
+      "samples": [
+        {
+          "elapsedMs": 3171.1144999999997,
+          "opsPerSecond": 6306.930891331739
+        },
+        {
+          "elapsedMs": 2817.8202,
+          "opsPerSecond": 7097.684941005107
+        },
+        {
+          "elapsedMs": 3366.390599999999,
+          "opsPerSecond": 5941.081228066644
+        },
+        {
+          "elapsedMs": 2686.2628000000004,
+          "opsPerSecond": 7445.287929386505
+        },
+        {
+          "elapsedMs": 2745.1618,
+          "opsPerSecond": 7285.545063318308
+        },
+        {
+          "elapsedMs": 2778.2255999999998,
+          "opsPerSecond": 7198.839431902147
+        },
+        {
+          "elapsedMs": 3057.102500000001,
+          "opsPerSecond": 6542.142437160675
+        }
+      ],
+      "medianOpsPerSecond": 7097.684941005107,
+      "minOpsPerSecond": 5941.081228066644,
+      "maxOpsPerSecond": 7445.287929386505
+    },
+    {
+      "name": "loglevel",
+      "scenario": "structured",
+      "output": "Console text",
+      "samples": [
+        {
+          "elapsedMs": 144.8216,
+          "opsPerSecond": 138100.94626768384
+        },
+        {
+          "elapsedMs": 112.63879999999995,
+          "opsPerSecond": 177558.70978739127
+        },
+        {
+          "elapsedMs": 119.3306,
+          "opsPerSecond": 167601.6042825562
+        },
+        {
+          "elapsedMs": 120.97040000000004,
+          "opsPerSecond": 165329.70048871453
+        },
+        {
+          "elapsedMs": 120.18359999999996,
+          "opsPerSecond": 166412.05622064913
+        },
+        {
+          "elapsedMs": 129.70960000000014,
+          "opsPerSecond": 154190.59190684406
+        },
+        {
+          "elapsedMs": 122.1668000000002,
+          "opsPerSecond": 163710.59895159706
+        }
+      ],
+      "medianOpsPerSecond": 165329.70048871453,
+      "minOpsPerSecond": 138100.94626768384,
+      "maxOpsPerSecond": 177558.70978739127
+    },
+    {
+      "name": "signale",
+      "scenario": "structured",
+      "output": "Formatted text",
+      "samples": [
+        {
+          "elapsedMs": 289.20339999999993,
+          "opsPerSecond": 69155.48019145004
+        },
+        {
+          "elapsedMs": 220.49789999999996,
+          "opsPerSecond": 90703.81169163065
+        },
+        {
+          "elapsedMs": 186.77599999999995,
+          "opsPerSecond": 107080.13877585989
+        },
+        {
+          "elapsedMs": 198.90970000000016,
+          "opsPerSecond": 100548.13817526236
+        },
+        {
+          "elapsedMs": 205.04430000000002,
+          "opsPerSecond": 97539.89747581375
+        },
+        {
+          "elapsedMs": 209.1563000000001,
+          "opsPerSecond": 95622.26908775873
+        },
+        {
+          "elapsedMs": 195.24299999999994,
+          "opsPerSecond": 102436.45098671915
+        }
+      ],
+      "medianOpsPerSecond": 97539.89747581375,
+      "minOpsPerSecond": 69155.48019145004,
+      "maxOpsPerSecond": 107080.13877585989
+    }
+  ]
+}

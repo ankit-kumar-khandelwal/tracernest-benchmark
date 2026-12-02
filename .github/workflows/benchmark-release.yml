@@ -1,0 +1,139 @@
+name: Benchmark and publish upgraded TracerNest
+on:
+  push:
+    paths: [package.json, package-lock.json]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tracernest-pages
+  cancel-in-progress: false
+jobs:
+  benchmark:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    outputs:
+      changed: ${{ steps.version.outputs.changed }}
+      version: ${{ steps.version.outputs.version }}
+      source: ${{ steps.version.outputs.source }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - name: Detect upgrade
+        id: version
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const version = require('./package.json').dependencies['tracernest-logger'];
+          const stable = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
+          const path = 'public/benchmarks/latest.json';
+          const previous = fs.existsSync(path) ? JSON.parse(fs.readFileSync(path)).version : null;
+          if (!stable.test(version) || (previous !== null && !stable.test(previous))) throw Error('Exact stable versions required');
+          function compare(a,b) {
+            const x=a.split('.').map(BigInt), y=b.split('.').map(BigInt);
+            for(let i=0;i<3;i++) if(x[i]!==y[i]) return x[i]>y[i]?1:-1;
+            return 0;
+          }
+          const changed = previous === null || compare(version,previous)>0;
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `version=${version}\nchanged=${changed}\n`);
+          console.log({version,previous,changed});
+          NODE
+          echo "source=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - if: steps.version.outputs.changed == 'true'
+        run: |
+          npm ci --ignore-scripts
+          npm run lint
+          npm run typecheck
+          npm test
+          npm run validate:artifacts
+      - name: Start storage services
+        if: steps.version.outputs.changed == 'true'
+        run: |
+          docker compose -f benchmark/compose.yml up --wait --wait-timeout 180
+          echo 'BENCH_DATABASES=1' >> "$GITHUB_ENV"
+      - name: Execute publication benchmark
+        if: steps.version.outputs.changed == 'true'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          GITHUB_SHA: ${{ steps.version.outputs.source }}
+        run: npm run benchmark -- --profile publication --version "$VERSION" --installed --samples 10 --cooldown-ms 250
+      - name: Validate results
+        if: steps.version.outputs.changed == 'true'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          npm run validate:artifacts
+          node -e 'const r=require("./public/benchmarks/latest.json"); if(r.version!==process.env.VERSION || r.profile!=="publication" || r.settings.iterations!==10 || r.results.some(x=>x.status==="failed")) process.exit(1)'
+          npm run build
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.version.outputs.changed == 'true'
+        with:
+          name: raw-benchmark-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .benchmark-tmp/raw/*.json
+          include-hidden-files: true
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: steps.version.outputs.changed == 'true'
+        with:
+          name: validated-reports-${{ github.run_attempt }}
+          path: public/benchmarks
+          if-no-files-found: error
+      - name: Stop storage services
+        if: always() && steps.version.outputs.changed == 'true'
+        run: docker compose -f benchmark/compose.yml down -v
+  publish:
+    needs: benchmark
+    if: needs.benchmark.outputs.changed == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: Reject stale source
+        env:
+          SOURCE: ${{ needs.benchmark.outputs.source }}
+        run: test "$(git rev-parse HEAD)" = "$SOURCE"
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - uses: actions/download-artifact@v4
+        with:
+          name: validated-reports-${{ github.run_attempt }}
+          path: public/benchmarks
+      - run: |
+          npm ci --ignore-scripts
+          npm run validate:artifacts
+          npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - name: Commit validated reports
+        env:
+          VERSION: ${{ needs.benchmark.outputs.version }}
+          BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public/benchmarks
+          git diff --cached --quiet || git commit -m "benchmarks: publish TracerNest $VERSION"
+          git push origin "HEAD:refs/heads/$BRANCH"
+  deploy:
+    needs: publish
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

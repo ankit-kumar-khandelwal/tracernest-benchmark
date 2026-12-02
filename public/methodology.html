@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Benchmark methodology | TracerNest Bench</title>
+<meta name="description" content="How TracerNest measures Node.js logging, memory use and HTTP monitoring overhead, with controls and reproduction commands.">
+<link rel="canonical" href="https://tracernest.online/methodology.html">
+<meta property="og:title" content="TracerNest benchmark methodology"><meta property="og:type" content="website">
+<meta property="og:url" content="https://tracernest.online/methodology.html">
+<meta property="og:description" content="Workload definitions, measurement controls, retention and reproduction commands.">
+<meta name="twitter:card" content="summary">
+<style>
+:root{color:#14241f;background:#f4f8f6;font:16px/1.65 system-ui,sans-serif}body{margin:0}header{background:#102822;color:#f3fff7;padding:1rem;display:flex;justify-content:center}header a{color:inherit}main{max-width:76ch;margin:auto;padding:1.25rem clamp(1rem,4vw,3rem) 3rem}h1,h2{line-height:1.18}h2{margin-top:1.8em}a{color:#08694b}code{background:#e5f5ee;padding:.12em .25em;border-radius:4px;overflow-wrap:anywhere}dd{margin:0 0 .65rem}dt{font-weight:700}
+</style></head>
+<body><header><a href="./">TracerNest Bench results</a></header><main>
+<h1>Benchmark methodology</h1>
+<p>The TracerNest project maintains this benchmark portal. The suite measures Node.js logging and observability workloads and reports their cost under recorded configurations. Project-maintained results can be independently reproduced with the run configuration, package versions and raw samples.</p>
+<h2>Workloads and comparisons</h2>
+<p>Plain logger comparisons send the same info message. Structured comparisons add a request ID, duration and a nested response object. The suite exercises TracerNest, Node Console, Pino, Winston, Bunyan, Log4js, Errsole, Roarr, Bole, tslog, loglevel and Signale. The result explorer discloses each configured serialization, buffering and completion path. Measure equivalent output and retention before drawing comparative efficiency conclusions.</p>
+<p>TracerNest keeps records in a searchable, bounded in-memory ring. The other logger paths deliver to counting sinks that discard outputs. Errsole waits for its expected deliveries within the timed interval. Logging comparison paths exclude durable writes. HTTP monitoring uses paired loopback applications with the same inputs and schedules. The client and server share the worker process.</p>
+<h2>Sampling and metrics</h2>
+<p>Each measured sample runs in a fresh Node.js process. It performs configured warm-ups with separate state, then times the workload. Explicit GC and resource sampling are recorded. Cleanup and result verification normally happen outside the timed interval. Startup and recovery workloads include their named operations. Publication defaults to 10 independent samples. Fewer than 10 samples are labeled preliminary in the portal.</p>
+<dl><dt>Throughput</dt><dd>Completed workload operations divided by elapsed wall time. HTTP throughput counts attempts and reports expected and unexpected errors separately.</dd>
+<dt>Distribution</dt><dd>Mean and median describe the sample center. Population variance is the mean squared distance from the mean, and standard deviation is its square root. For nonnegative observations with a positive mean, CV is standard deviation divided by mean. A small sample count or skew can make dispersion estimates unstable.</dd>
+<dt>Latency and event-loop delay</dt><dd>HTTP percentiles come from individual latency observations within each measured sample. Event-loop percentiles come from the Node histogram. A median of per-sample P95 values is different from the P95 of pooled requests. Archived summaries cannot reconstruct request distributions or confidence intervals.</dd>
+<dt>CPU and memory</dt><dd>CPU utilization normalizes process CPU time by wall time and available parallelism. Periodic memory sampling can miss brief peaks. RSS high-water includes warm-up and setup. Post-GC heap is a point measurement with workload state still retained.</dd>
+<dt>Retention</dt><dd>Processed operations can exceed configured capacity. The ring overwrites the oldest record as capacity fills. The retention workload checks the final records and their order. Recent timestamp bookkeeping has a separate lifetime from retained records.</dd></dl>
+<h2>Reproduce and interpret</h2>
+<p>Use the installed Node version listed in the run. Install locked dependencies with <code>npm ci --ignore-scripts</code>. Use <code>npm run benchmark -- --profile quick --version 2.0.1 --samples 3 --warmups 1 --no-publish</code> for a short example. Substitute the exact version, profile and sample settings from the downloadable run config. Full and Publication runs are explicit, long-running operations.</p>
+<p>Compare releases only when methodology, engine fingerprint, execution environment, sample configuration and workload definitions are compatible. Shared runner contention can still affect measurements. Skipped, unsupported and failed workloads carry explanations. Older archives may lack runtime flags, elapsed suite duration, and lifecycle counts.</p>
+<p><a href="./benchmarks/manifest.json">Artifact manifest and SHA-256 checksums</a></p>
+</main></body></html>
