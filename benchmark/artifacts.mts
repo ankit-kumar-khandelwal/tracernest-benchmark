@@ -72,6 +72,29 @@ if (output) {
   const manifest = { schemaVersion: 1, reportSchemaVersion: 2, latest: latest.id, artifacts };
   await writeFile(join(directory, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
   for (const item of artifacts) assert.equal(digest(await readFile(join(directory, item.path))), item.sha256);
+  const resultsPath = join(output, 'results.html');
+  const template = await readFile(resultsPath, 'utf8');
+  const escapeText = (value: string) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+  const rows = latest.results.map(row => {
+    const rate = row.metrics?.operationsPerSecond?.median;
+    const status = row.reason ? row.status + ' — ' + row.reason : row.status;
+    return '<tr><th scope="row">' + escapeText(row.id) + '</th><td>' + escapeText(status) +
+      '</td><td>' + (row.samples?.length ?? 0) + '</td><td>' + (rate?.toLocaleString('en-US', { maximumFractionDigits: 2 }) ?? 'Unavailable') + '</td></tr>';
+  });
+  const archive = 'benchmarks/runs/' + encodeURIComponent(latest.id) + '.json';
+  const dataset = {
+    '@context': 'https://schema.org', '@type': 'Dataset', name: 'TracerNest benchmark ' + latest.version,
+    description: 'Measured workload results for the ' + latest.profile + ' profile.',
+    identifier: latest.id, dateModified: latest.generatedAt, url: 'https://tracernest.online/results.html',
+    creator: { '@type': 'Organization', name: 'TracerNest', url: 'https://tracernest.info/' },
+    distribution: { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: 'https://tracernest.online/' + archive },
+  };
+  const table = '<p>Version ' + escapeText(latest.version) + ' · ' + escapeText(latest.profile) + ' profile · ' + escapeText(latest.generatedAt) +
+    '</p><p><a href="./' + archive + '">Download this run with its environment and individual samples</a>.</p>' +
+    '<div class="scroll"><table><caption>Workload measurements</caption><thead><tr><th>Workload</th><th>Status</th><th>Samples</th><th>Median operations/s</th></tr></thead><tbody>' +
+    rows.join('\n') + '</tbody></table></div>';
+  await writeFile(resultsPath, template.replace('<!-- measured-results -->', () => table)
+    .replace('</head>', () => '<script type="application/ld+json">' + JSON.stringify(dataset).replaceAll('<', '\\u003c') + '</script></head>'));
   const pagePath = join(output, 'index.html');
   const html = await readFile(pagePath, 'utf8');
   const measured = latest.results.filter(row => row.status === 'passed').length;

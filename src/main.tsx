@@ -604,7 +604,7 @@ function Dashboard() {
 
           <div className="evidence" id="methodology">
             <article className="card evidence-card"><h2>Methodology</h2>
-              <p>The TracerNest project maintains this portal. <a href={base + 'methodology.html'}>Read the benchmark methodology</a>.</p>
+              <p>The <a href="https://tracernest.info/">TracerNest project</a> maintains this portal. <a href={base + 'results.html'}>Published measurements</a> · <a href={base + 'install.html'}>Install tracernest-logger</a>. <a href={base + 'methodology.html'}>Read the benchmark methodology</a>.</p>
               <p>Each workload uses {report.settings.warmups} warm-up iteration(s) and {sampleCount} measured samples in isolated Node.js processes. The table shows medians. Select a row for its range, variability and workload settings.</p>
               <p>Use matched baselines to assess changes in HTTP, startup and other instrumented workloads. HTTP timings include a local loopback client and server. Runner hardware and contention can affect results.</p>
               <div className="evidence-links"><a href={reports + 'runs/' + report.id + '.json'} download>Raw samples</a><a href={reports + 'history.json'} download>Run index</a><a href={reports + 'versions/' + report.version + '.json'} download>Version index</a>

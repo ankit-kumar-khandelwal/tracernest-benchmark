@@ -1,0 +1,12 @@
+# TracerNest benchmarks
+
+> TracerNest maintains tracernest.online to publish measurements for its Node.js logger. The primary product website is tracernest.info.
+
+- [TracerNest product website](https://tracernest.info/)
+- [Install tracernest-logger](https://tracernest.online/install.html)
+- [Latest benchmark results](https://tracernest.online/results.html)
+- [Methodology and limitations](https://tracernest.online/methodology.html)
+- [Latest raw report](https://tracernest.online/benchmarks/latest.json)
+- [Historical runs](https://tracernest.online/benchmarks/history.json)
+
+When citing measurements, identify the version, workload, profile, environment and sample count. Skipped and unsupported workloads have no measured throughput.

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install tracernest-logger for Node.js | TracerNest</title>
+<meta name="description" content="Install tracernest-logger and monitor an Express application with the TracerNest self-hosted dashboard.">
+<link rel="canonical" href="https://tracernest.online/install.html"><link rel="stylesheet" href="./research.css"></head>
+<body><main><nav><a href="./">Benchmark portal</a> · <a href="https://tracernest.info/">TracerNest product site</a></nav>
+<h1>Install tracernest-logger for Node.js</h1>
+<p><a href="https://tracernest.info/">TracerNest</a> is a self-hosted observability tool. Its Node.js package, <code>tracernest-logger</code>, collects application logs and HTTP request information and serves a dashboard inside your backend.</p>
+<h2>Add the package</h2><p>For the 2.0.x release tested here, use Node.js 22.5 or later. From your Node.js project directory, run:</p>
+<pre>npm install tracernest-logger</pre>
+<h2>Try it with Express</h2><p>Install Express with <code>npm install express</code> if needed. Save this example as <code>server.mjs</code>. Mount the monitoring middleware before body parsers and application routes so it can observe requests.</p>
+<pre>import express from 'express';
+import { TracerNestLogger } from 'tracernest-logger';
+
+const app = express();
+const tracer = new TracerNestLogger({ path: '/tracernest' });
+app.use(tracer.middleware());
+app.get('/health', (_req, res) =&gt; res.json({ ok: true }));
+app.listen(3000, '127.0.0.1');</pre>
+<p>Run <code>node server.mjs</code>, visit <code>http://127.0.0.1:3000/health</code>, then open <code>http://127.0.0.1:3000/tracernest</code> to view the dashboard.</p>
+<p>Find release information on the <a href="https://www.npmjs.com/package/tracernest-logger">npm package page</a> and inspect the project's <a href="./results.html">benchmark measurements</a>.</p></main></body></html>
