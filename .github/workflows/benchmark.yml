@@ -30,6 +30,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 355
     env:
+      BENCH_DATABASES: "0"
       PROFILE: ${{ inputs.profile || 'standard' }}
       TRACERNEST_VERSION: ${{ inputs.version || github.event.client_payload.version || '' }}
     steps:
@@ -44,11 +45,6 @@ jobs:
       - name: Require the exact published release
         if: github.event_name == 'repository_dispatch'
         run: test -n "$TRACERNEST_VERSION"
-      - name: Start temporary storage services
-        if: contains(fromJSON('["storage","full","publication"]'), env.PROFILE)
-        run: |
-          docker compose -f benchmark/compose.yml up --wait --wait-timeout 180
-          echo "BENCH_DATABASES=1" >> "$GITHUB_ENV"
       - name: Execute benchmarks
         run: npm run benchmark -- --profile "$PROFILE"
       - name: Verify report bundle
@@ -67,7 +63,4 @@ jobs:
           name: validated-reports
           path: public/benchmarks
           if-no-files-found: error
-      - name: Stop temporary storage services
-        if: always() && contains(fromJSON('["storage","full","publication"]'), env.PROFILE)
-        run: docker compose -f benchmark/compose.yml down -v
 

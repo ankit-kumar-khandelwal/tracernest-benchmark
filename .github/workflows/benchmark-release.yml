@@ -13,6 +13,8 @@ jobs:
     if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-24.04
     timeout-minutes: 355
+    env:
+      BENCH_DATABASES: "0"
     outputs:
       changed: ${{ steps.version.outputs.changed }}
       version: ${{ steps.version.outputs.version }}
@@ -52,11 +54,6 @@ jobs:
           npm run typecheck
           npm test
           npm run validate:artifacts
-      - name: Start storage services
-        if: steps.version.outputs.changed == 'true'
-        run: |
-          docker compose -f benchmark/compose.yml up --wait --wait-timeout 180
-          echo 'BENCH_DATABASES=1' >> "$GITHUB_ENV"
       - name: Execute publication benchmark
         if: steps.version.outputs.changed == 'true'
         env:
@@ -84,9 +81,6 @@ jobs:
           name: validated-reports-${{ github.run_attempt }}
           path: public/benchmarks
           if-no-files-found: error
-      - name: Stop storage services
-        if: always() && steps.version.outputs.changed == 'true'
-        run: docker compose -f benchmark/compose.yml down -v
   publish:
     needs: benchmark
     if: needs.benchmark.outputs.changed == 'true'

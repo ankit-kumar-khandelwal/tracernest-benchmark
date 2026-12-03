@@ -28,7 +28,7 @@ The runner resolves the npm `latest` dist-tag by default and installs the exact 
 | `comparison` | Basic logger workloads and package footprints |
 | `regression` | Standard workloads under a separate profile for comparing releases |
 
-Run remote storage scenarios against the supplied disposable services. Ports are bound to loopback. SQLite scenarios use disposable files even when the services are disabled.
+GitHub-hosted benchmark workflows keep remote database services disabled. Profiles that include MySQL, PostgreSQL, and TimescaleDB record those cases as skipped with a reason and still run SQLite. Run remote storage scenarios locally against the supplied disposable services. Ports are bound to loopback. SQLite scenarios use disposable files even when the services are disabled.
 
 ```sh
 docker compose -f benchmark/compose.yml up --wait
