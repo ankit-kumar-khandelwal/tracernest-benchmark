@@ -1,19 +1,19 @@
 {
-  "benchmarkRunId": "45993ab3-7767-4506-bc35-b9f073829fac",
+  "benchmarkRunId": "9f64c460-50bd-449f-992e-b8e64b060277",
   "node": "v24.13.1",
   "v8": "13.6.233.17-node.40",
   "platform": "linux",
-  "release": "7.0.0-1020-azure",
+  "release": "7.0.0-1018-aws",
   "arch": "x64",
-  "cpu": "AMD EPYC 9V45 96-Core Processor",
+  "cpu": "Intel(R) Xeon(R) 6975P-C",
   "logicalCpus": 4,
   "availableCpus": 4,
-  "memoryBytes": 16760320000,
+  "memoryBytes": 16464269312,
   "runner": "github-hosted",
   "runnerImage": "20261122.23.1",
-  "commit": "d1b7f79da12f3d74963a3430f319dcf24f3420f8",
-  "runId": "47043742814",
-  "runUrl": "https://github.com/ankit-kumar-khandelwal/tracernest-benchmark/actions/runs/47043742814",
+  "commit": "a7c98810ffedffb0db86f55c0dcbd7127c9da205",
+  "runId": "47055391385",
+  "runUrl": "https://github.com/ankit-kumar-khandelwal/tracernest-benchmark/actions/runs/47055391385",
   "runtimeFlags": [
     "--expose-gc"
   ]
