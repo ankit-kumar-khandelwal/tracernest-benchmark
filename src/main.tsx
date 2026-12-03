@@ -532,12 +532,12 @@ function Dashboard() {
       <main id="benchmark-results" tabIndex={-1}>
         <section className="hero">
           <div className="hero-copy"><div className="eyebrow">NODE.JS LOGGER BENCHMARKS</div><h1>TracerNest benchmark results</h1>
-            <p>Explore TracerNest’s measured logging speed, log retention and package footprint. Open any result to see exactly how it was tested.</p>
+            <p>Explore measured logging speed, log retention and package footprint for tracernest-logger. Each result links to the test that produced it.</p>
             <div className="hero-actions">
               <a className="hero-link" href="#overview">Explore results</a>
               <button className="hero-link" onClick={() => chooseSection('comparison')}>Compare loggers</button>
               <a className="hero-link" href={base + 'methodology.html'}>Methodology</a>
-              <a className="hero-link" href="https://tracernest.info/">Visit TracerNest</a>
+              <a className="hero-link" href="https://tracernest.info/">Official TracerNest website</a>
               {report && <a className="hero-link" href={reports + 'runs/' + report.id + '.json'} download>Raw run JSON</a>}
             </div>
           </div>

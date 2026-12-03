@@ -57,7 +57,7 @@ export function SiteFooter({base}: {base: string}) {
     <div className="footer-inner">
       <div className="footer-intro">
         <a className="footer-home" href={base}><img src={base + 'brand/tracernest.svg'} width="28" height="28" alt="" />TracerNest Benchmarks</a>
-        <p>Node.js logging benchmarks maintained by the TracerNest project.</p>
+        <p>The TracerNest project maintains this benchmark site to support <a href="https://www.npmjs.com/package/tracernest-logger">tracernest-logger</a> and the <a href="https://tracernest.info/">official TracerNest website</a>.</p>
       </div>
       <nav className="footer-links" aria-label="Footer navigation">
         {footerGroups.map(group => <div key={group.name}>
