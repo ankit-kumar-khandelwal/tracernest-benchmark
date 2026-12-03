@@ -22,7 +22,7 @@ h3 { font-size: 1.1rem; }
 .topbar nav { display: flex; gap: clamp(.65rem, 2vw, 1.6rem); align-items: center; font-size: .9rem; }
 .topbar nav a:hover { text-decoration: underline; }
 .topbar .top-download { border: 1px solid #628377; border-radius: 8px; padding: .42rem .78rem; white-space: nowrap; }
-.layout { max-width: 1920px; margin: auto; display: grid; grid-template-columns: 226px minmax(0, 1fr); align-items: start; }
+.layout { max-width: 1920px; margin: auto; display: grid; grid-template-columns: 18.5rem minmax(0, 1fr); align-items: start; }
 .sidebar { position: sticky; top: var(--header-height); height: calc(100dvh - var(--header-height)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; border-right: 1px solid var(--line); background: #f7fbf9; padding: 1.35rem .85rem; }
 .section-nav section + section { border-top: 1px solid var(--line); margin-top: .9rem; padding-top: .9rem; }
 .nav-search { margin-bottom: .9rem; }
@@ -31,7 +31,7 @@ h3 { font-size: 1.1rem; }
 .section-nav ul { display: grid; gap: .12rem; list-style: none; padding: 0; margin: 0; }
 .side-link { font-size: .91rem; color: var(--muted); text-decoration: none; font-weight: 550; min-height: 2.4rem; width: 100%; display: flex; align-items: center; gap: .6rem; padding: .39rem .65rem; border: 1px solid transparent; background: none; border-radius: 8px; text-align: left; }
 .side-icon { flex: 0 0 1rem; text-align: center; color: #427a65; font-size: 1rem; }
-.side-text { flex: 1 1 auto; min-width: 0; }
+.side-text { flex: 1 1 auto; min-width: 0; white-space: nowrap; }
 .side-count { flex: 0 0 auto; font-size: .75rem; font-weight: 650; color: var(--muted); background: #eaf2ee; padding: .08rem .42rem; border-radius: 999px; font-variant-numeric: tabular-nums; }
 .side-link.current .side-count { background: #c5e8d6; color: #07593f; }
 .side-link:hover { background: #eaf2ee; color: var(--ink); }
@@ -143,7 +143,7 @@ td .reason { min-width: 145px; max-width: 29ch; }
 .environment dd { overflow-wrap: anywhere; }
 .evidence-links { display: flex; flex-wrap: wrap; gap: .35rem .85rem; margin-top: .9rem; font-size: .9rem; }
 footer { display: flex; justify-content: space-between; border-top: 1px solid var(--line); margin-top: 1.35rem; padding-top: .75rem; color: var(--muted); font-size: .85rem; }
-@media (max-width: 1100px) { .layout { grid-template-columns: 205px minmax(0,1fr); } .comparison-grid { grid-template-columns: minmax(0, 1fr); } .overview { grid-template-columns: repeat(2, minmax(0, 1fr)); } .insight { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; } .insight h3, .insight p, .insight-list { grid-column: 1 / -1; } }
+@media (max-width: 1100px) { .comparison-grid { grid-template-columns: minmax(0, 1fr); } .overview { grid-template-columns: repeat(2, minmax(0, 1fr)); } .insight { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; } .insight h3, .insight p, .insight-list { grid-column: 1 / -1; } }
 @media (max-width: 900px) {
   :root { --header-height: 3.75rem; }
   .layout { display: block; }
@@ -152,7 +152,7 @@ footer { display: flex; justify-content: space-between; border-top: 1px solid va
   .hamburger, .drawer-close { display: grid; justify-items: center; align-content: center; border: 1px solid #628377; border-radius: 9px; width: 44px; height: 44px; flex: 0 0 44px; }
   .hamburger { gap: 4px; color: #f3fff7; background: #1b3930; }
   .hamburger span { width: 18px; height: 2px; border-radius: 2px; background: currentColor; }
-  .mobile-drawer { position: fixed; inset: 0 auto 0 0; margin: 0; width: min(22rem, calc(100% - 2rem)); max-width: none; height: 100dvh; max-height: none; padding: 0; border: 0; background: #f7fbf9; color: var(--ink); box-shadow: 10px 0 32px #1028224d; overflow: hidden; }
+  .mobile-drawer { position: fixed; inset: 0 auto 0 0; margin: 0; width: min(22rem, calc(100% - 1rem)); max-width: none; height: 100dvh; max-height: none; padding: 0; border: 0; background: #f7fbf9; color: var(--ink); box-shadow: 10px 0 32px #1028224d; overflow: hidden; }
   .mobile-drawer::backdrop { background: #0c241cb0; }
   .drawer-shell { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
   .drawer-heading { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .6rem 1rem; border-bottom: 1px solid var(--line); }
