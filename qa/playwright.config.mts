@@ -6,6 +6,6 @@ export default defineConfig({
   outputDir: '../.benchmark-tmp/browser-tests',
   reporter: 'list',
   workers: 2,
-  use: { browserName: 'chromium', baseURL: 'http://127.0.0.1:4193/', trace: 'retain-on-failure' },
+  use: { browserName: 'chromium', baseURL: process.env.PORTAL_TEST_URL ?? 'http://127.0.0.1:4193/', trace: 'retain-on-failure' },
 });
 

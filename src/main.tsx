@@ -8,11 +8,18 @@ import { samplesCsv, saveExport } from './exports.mts';
 import { categories } from '../benchmark/catalog.mts';
 import type { Report, Result, RunReference, Status } from '../benchmark/model.mts';
 import { compareToBaseline, date, direction, humanize, metricLabel, number, rank, short, sinkName, statusLabels, targetName, tracer, value } from './analysis.mts';
+import { SiteFooter } from './site-footer';
+import { Findings } from './findings';
+import { verdict } from './verdict.mts';
+import { PairVerdict } from './pair-verdict';
+import { RunPicker } from './run-picker';
+import { MetricGuide } from './metric-guide';
 import './styles.css';
 
 const base = import.meta.env.BASE_URL;
 const reports = base + 'benchmarks/';
 const HistoryAnalysis = lazy(() => import('./history-analysis'));
+const Features = lazy(() => import('./features'));
 const Observations = lazy(() => import('./observations'));
 const sections: Record<string, string> = { tracernest: 'TracerNest suite', ...categories, comparison: 'Logger comparison',
   latency: 'Latency distribution', regression: 'Version regression' };
@@ -39,11 +46,24 @@ type ComparisonMode = 'structured' | 'plain' | 'capabilities';
 const modes: { id: ComparisonMode; label: string }[] = [
   { id: 'structured', label: 'Structured logs' }, { id: 'plain', label: 'Plain logs' }, { id: 'capabilities', label: 'Capability coverage' },
 ];
-const symbol: Record<string, string> = {
-  tracernest: '◈', comparison: '▥', http: '⇄', logging: '≡', memory: '◇', cpu: '◉', retention: '▤',
-  eventLoop: '◷', encryption: '⚿', redaction: '⊘', storage: '⛁', dashboard: '◫', startup: '▸',
-  load: '↗', stress: '⚡', endurance: '∞', fault: '⛨', security: '✓', footprint: '◰', latency: '◔', regression: '↺',
+const sectionIcons: Record<string, string> = {
+  tracernest: 'layers', comparison: 'bar-chart-2', http: 'repeat', logging: 'list', memory: 'box', cpu: 'cpu', retention: 'archive',
+  eventLoop: 'refresh-cw', encryption: 'lock', redaction: 'eye-off', storage: 'database', dashboard: 'layout', startup: 'play',
+  load: 'trending-up', stress: 'zap', endurance: 'clock', fault: 'tool', security: 'shield', footprint: 'package',
+  latency: 'activity', regression: 'clock',
 };
+function Icon({name, size = 18}: {name: string; size?: number}) {
+  return <svg className="ui-icon" width={size} height={size} aria-hidden="true"><use href={base + 'brand/ui-icons.svg#' + name} /></svg>;
+}
+
+const themeOptions = [
+  { value: 'light', label: 'Light theme', icon: 'sun' },
+  { value: 'dark', label: 'Dark theme', icon: 'moon' },
+  { value: 'system', label: 'System theme', icon: 'monitor' },
+];
+
+const view = new URLSearchParams(window.location.search).get('view');
+const initialSection = view === 'comparison' || view === 'regression' ? view : 'tracernest';
 const navGroups: { title: string; keys: string[] }[] = [
   { title: 'TracerNest core', keys: ['tracernest', 'logging', 'http', 'latency', 'memory', 'cpu', 'retention'] },
   { title: 'Observability & storage', keys: ['eventLoop', 'encryption', 'redaction', 'storage', 'dashboard', 'startup'] },
@@ -59,7 +79,7 @@ function SectionNavigation({ active, choose, methodology, counts }: {
   const q = navFilter.trim().toLowerCase();
   const link = (key: string) => <li key={key}><button type="button" className={'side-link' + (active === key ? ' current' : '')}
     aria-current={active === key ? 'true' : undefined} aria-label={sections[key]} onClick={() => choose(key)}>
-    <span className="side-icon" aria-hidden="true">{symbol[key] ?? '·'}</span>
+    <span className="side-icon" aria-hidden="true"><Icon name={sectionIcons[key] ?? 'activity'} size={16} /></span>
     <span className="side-text">{sections[key]}</span>
     {counts && counts[key] > 0 && <span className="side-count" aria-hidden="true">{counts[key]}</span>}
   </button></li>;
@@ -69,23 +89,29 @@ function SectionNavigation({ active, choose, methodology, counts }: {
       <label className="sr-only" htmlFor={filterId}>Filter benchmark categories</label>
       <input id={filterId} type="search" placeholder="Filter categories…" value={navFilter} onChange={event => setNavFilter(event.target.value)} />
     </div>
+    <div className="nav-scroll">
+    {!q && <section><h2>Overview</h2><ul>{[['#overview','Results at a glance'],['#advantages','TracerNest advantages']].map(([url,label]) => <li key={url}><a className="side-link" href={url} onClick={methodology}>{label}</a></li>)}</ul></section>}
     {navGroups.map(group => {
       const visibleKeys = group.keys.filter(key => sections[key] && (!q || sections[key].toLowerCase().includes(q) || key.toLowerCase().includes(q)));
       const showMethodology = group.title === 'Comparisons & evidence' && (!q || 'methodology'.includes(q));
-      if (!visibleKeys.length && !showMethodology) return null;
+      const showFeatures = group.title === 'Comparisons & evidence' && (!q || 'feature comparison'.includes(q));
+      if (!visibleKeys.length && !showMethodology && !showFeatures) return null;
       return <section key={group.title}>
         <h2>{group.title}</h2>
         <ul>
           {visibleKeys.map(link)}
+          {showFeatures &&
+            <li><button type="button" className="side-link" onClick={() => choose('features')}><span className="side-icon"><Icon name="layout" size={16} /></span>Feature comparison</button></li>}
           {showMethodology && <li>
-            <a className="side-link" href="#methodology" onClick={methodology}>
-              <span className="side-icon" aria-hidden="true">§</span>
+            <a className="side-link" href={base + 'methodology.html'} onClick={methodology}>
+              <span className="side-icon" aria-hidden="true"><Icon name="book-open" size={16} /></span>
               <span className="side-text">Methodology</span>
             </a>
           </li>}
         </ul>
       </section>;
     })}
+    </div>
   </nav>;
 }
 
@@ -138,7 +164,7 @@ function ThroughputChart({ rows, metric, open, selected, byTarget = true }: {
         return <button key={row.id} type="button"
           className={'bar-row' + (row.target === tracer ? ' featured' : '') + (selected === row.id ? ' selected-bar' : '')}
           onClick={() => open(row)} title={'Open sample details · #' + position + ' ' + label + ' · ' + value(metric, measured) + ' · ' + (row.samples?.length ?? 0) + ' samples'}>
-          <span className="bar-label"><span className="bar-rank" aria-hidden="true">#{position}</span> {label}</span>
+          <span className="bar-label">{label}</span>
           <span className="bar-track"><span style={{ width: (max > 0 ? measured / max * 100 : 0) + '%' }} /></span>
           <strong>{value(metric, measured, true)}</strong>
         </button>;
@@ -169,7 +195,7 @@ function SectionAnalytics({ rows, scopedCount, metrics, metric, onMetric, open, 
   return <div className="section-analytics" aria-label="Section analytics and chart">
     <div className="analytics-strip">
       <div><span>Measured in view</span><strong>{ranked.length}<small> / {scopedCount}</small></strong><p>Workloads with {metricLabel(activeMetric).toLowerCase()}</p></div>
-      <div><span>Best / top ranked</span><strong>{value(activeMetric, best.metrics![activeMetric].median, true)}</strong><p>{humanize(best.workload)}</p></div>
+      <div><span>First in sorted view</span><strong>{value(activeMetric, best.metrics![activeMetric].median, true)}</strong><p>{humanize(best.workload)}</p></div>
       <div><span>Observed range</span><strong>{value(activeMetric, low, true)}</strong><p>up to {value(activeMetric, high, true)}</p></div>
     </div>
     <section className="chart-panel" aria-labelledby="section-chart-title">
@@ -181,7 +207,7 @@ function SectionAnalytics({ rows, scopedCount, metrics, metric, onMetric, open, 
             {available.map(key => <option key={key} value={key}>{metricLabel(key)}</option>)}
           </select></label>}
       </div>
-      <ThroughputChart rows={rows} metric={activeMetric} open={open} selected={selected} byTarget={false} />
+      <MetricGuide metric={activeMetric} /><ThroughputChart rows={rows} metric={activeMetric} open={open} selected={selected} byTarget={false} />
     </section>
   </div>;
 }
@@ -205,14 +231,14 @@ function Samples({ row, close }: { row: Result; close: () => void }) {
       {row.target === tracer && row.category === 'retention' && (() => {
         const cap = Number(row.parameters?.cap);
         const retained = row.metrics?.retainedCount?.median;
-        const processed = row.operations;
-        const evicted = Number.isFinite(processed) && retained !== undefined ? Math.max(0, processed - retained) : undefined;
+        const processed = row.status === 'passed' ? row.metrics?.operations?.median : undefined;
+        const evicted = processed !== undefined && retained !== undefined ? Math.max(0, processed - retained) : undefined;
         return <div className="retention-summary" role="region" aria-label="TracerNest retention lifecycle">
           <div><span>Configured capacity</span><strong>{Number.isFinite(cap) ? number.format(cap) : 'Not Recorded'}</strong></div>
-          <div><span>Records processed</span><strong>{Number.isFinite(processed) ? number.format(processed) : 'Not Recorded'}</strong></div>
+          <div><span>Records processed</span><strong>{processed !== undefined ? number.format(processed) : 'Not Recorded'}</strong></div>
           <div><span>Records retained</span><strong>{retained === undefined ? 'Not Recorded' : number.format(retained)}</strong></div>
-          <div><span>Records evicted</span><strong>{evicted === undefined ? 'Not Recorded' : number.format(evicted)}</strong></div>
-          <div><span>Persistence</span><strong>Disabled (in-memory)</strong></div>
+          <div><span>Records evicted (derived)</span><strong>{evicted === undefined ? 'Not Recorded' : number.format(evicted)}</strong></div>
+          <div><span>Persistence</span><strong>Disabled (in-memory)</strong></div><div><span>Records discarded before retention</span><strong>Not Recorded</strong></div>
         </div>;
       })()}
       {!!samples.length && <details className="raw-iterations"><summary>Individual measurements</summary>
@@ -227,8 +253,10 @@ function Samples({ row, close }: { row: Result; close: () => void }) {
       {row.metrics && <div className="table-scroll"><table>
         <thead><tr><th>Metric</th><th>Median</th><th>Mean</th><th>Minimum</th><th>Maximum</th><th>Std. deviation</th><th>Variance (unit²)</th><th>CV</th></tr></thead>
         <tbody>{Object.entries(row.metrics).map(([key, val]) => {
-          const stats = describe(samples.map(sample => sample[key]));
-          return <tr key={key}><th scope="row">{metricLabel(key)}</th>
+          const observations = samples.map(sample => sample[key]).filter(Number.isFinite);
+          if (!observations.length) return null;
+          const stats = describe(observations);
+          return <tr key={key}><th scope="row">{metricLabel(key)}<small>{observations.length} observations</small></th>
             <td>{value(key, val.median)}</td><td>{value(key, stats.mean)}</td><td>{value(key, val.min)}</td><td>{value(key, val.max)}</td>
             <td>{value(key, val.standardDeviation)}</td><td>{number.format(stats.variance)} {metricUnit(key)}²</td>
             <td>{stats.coefficientOfVariation === undefined ? '—' : number.format(stats.coefficientOfVariation * 100) + '%'}</td></tr>;
@@ -252,7 +280,7 @@ function ResultsTable({ rows, metrics, all, versions, ranked, sort, reverse, onS
       if (top) bestByMetric.set(metric, top.id);
     }
   }
-  return <div className="table-scroll"><table aria-label="Benchmark results">
+  return <div className="table-scroll" tabIndex={0} role="region" aria-label="Scrollable benchmark results"><table aria-label="Benchmark results">
     <thead><tr><th scope="col">{ranked ? 'Logger' : 'Workload / target'}</th><th scope="col">Status</th>
       {metrics.map(metric => {
         const isSorted = sort === metric;
@@ -277,7 +305,9 @@ function ResultsTable({ rows, metrics, all, versions, ranked, sort, reverse, onS
           const v = row.status === 'passed' ? row.metrics?.[metric]?.median : undefined;
           const paired = baseline && compareToBaseline(row, baseline, metric);
           const threshold = metric === 'sloExceeded' ? row.metrics?.[metric]?.max : undefined;
-          const isBest = ranked && bestByMetric.get(metric) === row.id;
+          const others = rows.filter(other => other !== row && other.status === 'passed');
+          const isBest = ranked && bestByMetric.get(metric) === row.id && others.length > 0 &&
+            others.every(other => verdict(row, other, metric).state === 'leads');
           return <td key={metric}><span className={isBest ? 'best-value' : undefined}>
             {threshold === undefined ? value(metric, v) : threshold ? 'Exceeded' : 'Within limits'}
           </span>
@@ -300,12 +330,14 @@ function Dashboard() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [data, setData] = useState<{ latest: Report | null; history: RunReference[]; regression: RegressionArtifact | null }>();
   const [archive, setArchive] = useState<Report>();
-  const [section, setSection] = useState('tracernest');
+  const [section, setSection] = useState(initialSection);
   const [mode, setMode] = useState<ComparisonMode>('structured');
   const [metric, setMetric] = useState('operationsPerSecond');
   const [sectionMetric, setSectionMetric] = useState('operationsPerSecond');
   const [run, setRun] = useState('');
   const [status, setStatus] = useState('all');
+  const [librarySet, setLibrarySet] = useState<string[]>([]);
+  const [advanced, setAdvanced] = useState(initialSection !== 'tracernest');
   const [targetFilter, setTargetFilter] = useState('all');
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState('');
@@ -329,7 +361,7 @@ function Dashboard() {
       .then(([latest, history, regression]) => {
         if (signal.aborted) return;
         setData({ latest, history, regression });
-        if (latest && !latest.results.some(row => row.target === tracer && row.status === 'passed')) {
+        if (initialSection === 'tracernest' && latest && !latest.results.some(row => row.target === tracer && row.status === 'passed')) {
           const measured = latest.results.find(row => row.status === 'passed' && sections[row.category]);
           if (measured) setSection(measured.category);
         }
@@ -337,6 +369,11 @@ function Dashboard() {
       .catch((problem: Error) => { if (!signal.aborted) setError(problem.message); });
     return () => controller.abort();
   }, []);
+  useEffect(() => {
+    if (!data?.latest || !['#section-heading', '#overview'].includes(window.location.hash)) return;
+    const frame = requestAnimationFrame(() => document.querySelector(window.location.hash)?.scrollIntoView());
+    return () => cancelAnimationFrame(frame);
+  }, [data?.latest]);
   const reference = data?.history.find(row => row.id === run);
   useEffect(() => {
     if (!reference) return;
@@ -366,9 +403,9 @@ function Dashboard() {
   const availableTargets = [...new Set(scoped.map(row => row.target).filter((item): item is string => Boolean(item)))]
     .sort((a, b) => targetName(a).localeCompare(targetName(b)));
   const filtered = scoped.filter(row => (status === 'all' || row.status === status) &&
-    (targetFilter === 'all' || row.target === targetFilter) &&
+    (targetFilter === 'all' || row.target === targetFilter) && (!ranked || !librarySet.length || librarySet.includes(row.target ?? '')) &&
     (targetName(row.target) + ' ' + humanize(row.workload) + ' ' + row.workload).toLowerCase().includes(query.toLowerCase().trim()));
-  const hasFilters = status !== 'all' || targetFilter !== 'all' || query.trim() !== '';
+  const hasFilters = librarySet.length > 0 || status !== 'all' || targetFilter !== 'all' || query.trim() !== '';
   const leaders = ranked ? rank(filtered, metric) : [];
   const topLeader = leaders[0];
   const ownIndex = leaders.findIndex(row => row.target === tracer);
@@ -391,7 +428,7 @@ function Dashboard() {
   const tracerResults = report?.results.filter(row => row.target === tracer) ?? [];
   const tracerPassed = tracerResults.filter(row => row.status === 'passed');
   const peakLogging = rank(tracerPassed.filter(row => row.category === 'logging'), 'operationsPerSecond')[0];
-  const retentionSteady = rank(tracerPassed.filter(row => row.category === 'retention'), 'steadyOpsPerSecond')[0];
+  const retentionSteady = rank(tracerPassed.filter(row => row.category === 'retention' && row.parameters?.cap === 5000), 'steadyOpsPerSecond')[0];
   const fastestHttp = rank(tracerPassed.filter(row => row.category === 'http'), 'latencyMeanMs')[0];
   const coldImport = rank(tracerPassed.filter(row => row.metrics?.coldImportMs !== undefined), 'coldImportMs')[0];
   const tracerCategoryStats = Object.keys(categories).filter(cat => cat !== 'comparison').map(cat => {
@@ -401,20 +438,36 @@ function Dashboard() {
   }).filter(item => item.total > 0);
   const testedLoggers = new Set(report?.results.filter(row => row.status === 'passed' &&
     (row.category === 'comparison' || row.target === tracer)).map(row => row.target));
-  const reset = () => { setStatus('all'); setTargetFilter('all'); setQuery(''); setSort(''); setReverse(false); setSelected(undefined); };
+  const reset = () => { setLibrarySet([]); setStatus('all'); setTargetFilter('all'); setQuery(''); setSort(''); setReverse(false); setSelected(undefined); };
   const chooseSection = (key: string) => {
-    setSection(key);
+    setAdvanced(true);
+    setSection(key === 'features' ? 'comparison' : key);
     reset();
     drawer.current?.close();
     requestAnimationFrame(() => {
-      const heading = document.getElementById('section-heading') ?? document.getElementById('benchmark-results');
+      const heading = document.getElementById(key === 'features' ? 'comparison-features' : 'section-heading') ?? document.getElementById('benchmark-results');
       heading?.focus({ preventScroll: true });
       heading?.scrollIntoView({ block: 'start' });
     });
   };
   const select = (row: Result) => {
     setSelected(row);
-    requestAnimationFrame(() => document.getElementById('samples')?.scrollIntoView({ block: 'nearest' }));
+    requestAnimationFrame(() => {
+      const panel = document.getElementById('samples');
+      panel?.querySelector('summary')?.focus({ preventScroll: true });
+      panel?.scrollIntoView({ block: 'start' });
+    });
+  };
+  const inspect = (row: Result, key: string) => {
+    reset();
+    setAdvanced(true);
+    setSection(row.category);
+    if (row.category === 'comparison') {
+      setMode(row.workload === 'plain' ? 'plain' : 'structured');
+      setMetric(key);
+    }
+    setSectionMetric(key);
+    select(row);
   };
   const sampleCount = report?.settings.iterations;
   const passingRates = section === 'load' ? scoped.filter(row => row.workload.startsWith('constant-') &&
@@ -427,18 +480,40 @@ function Dashboard() {
     return included && Number.isFinite(x) && measured !== undefined ? [{ x, y: measured, label: number.format(x) }] : [];
   }).sort((a, b) => a.x - b.x);
 
+  if (!data && !error) return null;
+
   return <>
     <a className="skip" href="#benchmark-results">Skip to results</a>
     <header className="topbar">
-      <button className="hamburger" type="button" aria-label="Open benchmark menu" aria-controls="benchmark-menu"
-        aria-expanded={menuOpen} onClick={() => {
-          drawer.current?.showModal();
-          setMenuOpen(true);
-        }}><span aria-hidden="true" /><span aria-hidden="true" /><span aria-hidden="true" /></button>
-      <a className="brand" href={base} aria-label="TracerNest bench home"><span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>
-        <strong>TracerNest<span> / </span>Bench</strong></a>
-      <nav aria-label="Portal links"><a href="#benchmark-results">Results</a><a href={base + 'methodology.html'}>Methodology</a>
-        {report && <a className="top-download" href={reports + 'runs/' + report.id + '.json'} download>Download JSON</a>}</nav>
+      <div className="topbar-inner">
+        <a className="brand" href={base} aria-label="TracerNest Benchmarks home">
+          <span className="brand-emblem"><img className="brand-logo" src={base + 'brand/tracernest.svg'} alt="" width="28" height="28" /></span>
+          <span className="brand-name"><strong>TracerNest</strong><span>Benchmarks</span></span>
+        </a>
+        <nav className="topbar-nav" aria-label="Portal links">
+          <a href="#overview">Overview</a>
+          <button type="button" onClick={() => chooseSection('comparison')}>Compare</button>
+          <button type="button" onClick={() => chooseSection('regression')}>History</button>
+          <a href={base + 'methodology.html'}>Methodology</a>
+        </nav>
+        <div className="topbar-tools">
+          <div className="theme-switch" role="group" aria-label="Color theme">
+            {themeOptions.map(option => <button key={option.value} type="button" data-theme-option={option.value}
+              aria-label={option.label} title={option.label} aria-pressed={document.documentElement.dataset.preference === option.value}>
+              <Icon name={option.icon} />
+            </button>)}
+          </div>
+          {report && <a className="top-download" href={reports + 'runs/' + report.id + '.json'} download>
+            <Icon name="download" size={16} />
+            Download JSON
+          </a>}
+          <button className="hamburger" type="button" aria-label="Open benchmark menu" aria-controls="benchmark-menu"
+            aria-expanded={menuOpen} onClick={() => {
+              drawer.current?.showModal();
+              setMenuOpen(true);
+            }}><Icon name="menu" size={21} /></button>
+        </div>
+      </div>
     </header>
     <dialog ref={drawer} id="benchmark-menu" className="mobile-drawer" aria-labelledby="menu-title"
       onClose={() => setMenuOpen(false)} onClick={event => {
@@ -446,7 +521,7 @@ function Dashboard() {
       }}>
       <div className="drawer-shell">
         <header className="drawer-heading"><strong id="menu-title">Benchmarks</strong>
-          <button className="drawer-close" type="button" autoFocus aria-label="Close benchmark menu" onClick={() => drawer.current?.close()}>×</button>
+          <button className="drawer-close" type="button" autoFocus aria-label="Close benchmark menu" onClick={() => drawer.current?.close()}><Icon name="x" size={21} /></button>
         </header>
         <SectionNavigation active={section} choose={chooseSection} methodology={() => drawer.current?.close()} counts={sectionCounts} />
         {report && <a className="drawer-download" href={reports + 'runs/' + report.id + '.json'} download>Download run JSON</a>}
@@ -456,17 +531,20 @@ function Dashboard() {
       <aside className="sidebar"><SectionNavigation active={section} choose={chooseSection} counts={sectionCounts} /></aside>
       <main id="benchmark-results" tabIndex={-1}>
         <section className="hero">
-          <div className="hero-copy"><div className="eyebrow">TRACERNEST BENCHMARK PORTAL</div><h1>Benchmark results</h1>
-            <p>Explore how TracerNest and other Node.js loggers perform across measured workloads. Inspect the values, trade-offs and raw samples behind each result.</p>
+          <div className="hero-copy"><div className="eyebrow">NODE.JS LOGGER BENCHMARKS</div><h1>TracerNest benchmark results</h1>
+            <p>Explore TracerNest’s measured logging speed, log retention and package footprint. Open any result to see exactly how it was tested.</p>
             <div className="hero-actions">
-              <a className="hero-link" href={base + 'methodology.html'}>Methodology &amp; reproducibility</a>
+              <a className="hero-link" href="#overview">Explore results</a>
+              <button className="hero-link" onClick={() => chooseSection('comparison')}>Compare loggers</button>
+              <a className="hero-link" href={base + 'methodology.html'}>Methodology</a>
+              <a className="hero-link" href="https://tracernest.info/">Visit TracerNest</a>
               {report && <a className="hero-link" href={reports + 'runs/' + report.id + '.json'} download>Raw run JSON</a>}
             </div>
           </div>
-          {report && <div className="release"><span className="release-icon" aria-hidden="true">▥</span><div>
+          {report && <div className="release"><span className="release-icon" aria-hidden="true"><Icon name="bar-chart-2" size={18} /></span><div>
             <strong>TracerNest v{report.version}</strong><span>{humanize(report.profile)} profile · {date.format(new Date(report.generatedAt))} UTC</span>
             <div className="release-pills">
-              <span>Node {env?.node}</span>
+              <span>{testedLoggers.size} logger targets</span><span>{report.results.length} planned cases</span>
               <span>{sampleCount} samples/case</span>
               {sampleCount !== undefined && sampleCount < 10 && <span className="badge skipped">Preliminary (&lt;10 samples)</span>}
             </div>
@@ -476,29 +554,29 @@ function Dashboard() {
         {error && <p className="notice error" role="alert">{error} <button type="button" className="subtle-button" onClick={() => run ? (setRun(''), setError('')) : location.reload()}>{run ? 'Return to latest run' : 'Retry'}</button></p>}
         {!report && !error && <p className="notice" role="status">{report === null ? 'There are no published runs yet.' : 'Loading benchmark results…'}</p>}
         {report && env && <>
+          <Findings report={report} peakLogging={peakLogging} inspect={inspect} />
+          <details className="run-coverage"><summary>Run coverage · {count('passed')} measured of {report.results.length} planned · {count('failed')} failed</summary>
           <div className="overview" aria-label="Run overview">
-            <div><span>Measured workloads</span><strong>{count('passed')}<small> / {report.results.length}</small></strong><p>{number.format(count('passed') / report.results.length * 100)}% coverage</p>
+            <div><span>Measured workloads</span><strong>{count('passed')}<small> / {report.results.length}</small></strong><p>{report.results.length ? number.format(count('passed') / report.results.length * 100) : '—'}% coverage</p>
               <progress className="coverage" aria-label="Workload measurement coverage" value={count('passed')} max={report.results.length} /></div>
             <div><span>Skipped workloads</span><strong>{count('skipped')}</strong><p>Planned cases without results (e.g. unavailable remote DBs)</p></div>
-            <div><span>Unsupported cases</span><strong>{count('unsupported')}</strong><p>Marked N/A where target lacks feature</p></div>
+            <div><span>Unsupported cases</span><strong>{count('unsupported')}</strong><p>Cases outside the configured adapter’s coverage</p></div>
             <div><span>Execution</span><strong>{sampleCount}<small> samples / case</small></strong><p>{count('failed')} failed · Node {env.node}</p>
               <p>{testedLoggers.size} measured logger targets</p><p>Duration {report.durationMs === undefined ? 'Not Recorded' : value('elapsedMs', report.durationMs)}</p></div>
           </div>
 
+          </details>
           <section className="card results" aria-labelledby="section-heading">
             <div className="card-heading">
-              <div><h2 id="section-heading" tabIndex={-1}>{sections[section]}</h2>
-                <p>{section === 'tracernest' ? 'Comprehensive TracerNest Logger benchmarks across throughput, HTTP monitoring, retention, memory, CPU, security, and resilience.'
+              <div><h2 id="section-heading" tabIndex={-1}>{advanced ? sections[section] : 'Explore benchmark evidence'}</h2>
+                <p>{!advanced ? 'Inspect test configurations, logger comparisons and individual measurements.' : section === 'tracernest' ? 'Comprehensive TracerNest Logger benchmarks across throughput, HTTP monitoring, retention, memory, CPU, security, and resilience.'
                   : comparison ? 'Compare the configured logging paths from a single run.' : section === 'regression'
                   ? 'Review changes between comparable published releases.' : 'Inspect measured values, visual analytics, and matched baselines where available.'}</p></div>
-              <label className="control">Published run<select value={run} onChange={event => {
-                setError(''); setRun(event.target.value); reset();
-              }}><option value="">Latest published run</option>
-                {data?.history.filter(item => item.id !== data.latest?.id).map(item => <option key={item.id} value={item.id}>
-                  v{item.version} · {humanize(item.profile)} · {date.format(new Date(item.generatedAt))}
-                </option>)}
-              </select></label>
+              <button type="button" className="export-button" aria-expanded={advanced} onClick={() => setAdvanced(!advanced)}>{advanced ? 'Hide technical details' : 'View technical details'}</button>
+              <RunPicker latest={data?.latest?.id} run={run} history={data?.history ?? []} directory={reports}
+                onChange={id => { setError(''); setRun(id); reset(); }} />
             </div>
+            {advanced && <>
             {comparison && <div className="segmented" aria-label="Comparison workload">
               {modes.map(item => <button key={item.id} aria-pressed={mode === item.id} onClick={() => { setMode(item.id); reset(); }}>{item.label}</button>)}
             </div>}
@@ -527,6 +605,12 @@ function Dashboard() {
             </>}
             {!comparison && section !== 'regression' && <SectionAnalytics rows={filtered} scopedCount={scoped.length} metrics={metrics}
               metric={sectionMetric} onMetric={setSectionMetric} open={select} selected={selected?.id} />}
+            {ranked && <details className="context"><summary>Select libraries to compare</summary>
+              <p>All libraries are shown until you select a subset.</p>
+              {availableTargets.map(target => <label className="target-choice" key={target}><input type="checkbox"
+                checked={librarySet.includes(target)} onChange={event => setLibrarySet(event.target.checked ? [...librarySet,target] : librarySet.filter(item => item !== target))}/>{targetName(target)}</label>)}
+            </details>}
+            {ranked && <PairVerdict rows={filtered} metric={metric} inspect={select} />}
             {ranked && <div className="comparison-grid">
               <section className="chart-panel" aria-labelledby="chart-title">
                 <div className="chart-heading"><div><h3 id="chart-title">{metricLabel(metric)}</h3><p>Median across samples · {direction(metric) === 'lower' ? 'Lower is better' : 'Higher is better'}</p></div>
@@ -534,7 +618,7 @@ function Dashboard() {
                     {metrics.map(key => <option key={key} value={key}>{metricLabel(key)}</option>)}
                   </select></label></div>
                 <ThroughputChart rows={filtered} metric={metric} open={select} selected={selected?.id} />
-                <div className="chart-legend">
+                <MetricGuide metric={metric} /><div className="chart-legend">
                   {own && <p className="chart-key"><span aria-hidden="true" /> TracerNest</p>}
                   <p className="chart-hint">Click any bar to inspect configuration and raw samples</p>
                 </div>
@@ -543,15 +627,15 @@ function Dashboard() {
                 <h3>Different output paths</h3>
                 <p>{new Set(leaders.map(row => row.target)).size} measured loggers in this view.</p>
                 {topLeader && <div className="tracer-position">
-                  <strong>#1 Top ranked ({targetName(topLeader.target)})</strong>
+                  <strong>First by {metricLabel(metric).toLowerCase()} · {targetName(topLeader.target)}</strong>
                   <span>{value(metric, topLeader.metrics![metric].median, true)}</span>
                 </div>}
                 {own && <div className="tracer-position">
-                  <strong>TracerNest (#{ownIndex + 1} of {leaders.length})</strong>
+                  <strong>TracerNest · measured configuration</strong>
                   <span>{value(metric, own.metrics![metric].median, true)}</span>
                 </div>}
                 <ul className="insight-list">
-                  <li>Inputs match within each workload</li>
+                  <li>Inputs match within each workload. Different output configurations prevent a like-for-like winner.</li>
                   <li>TracerNest retains searchable records in memory</li>
                   <li>Other configured sinks discard output</li>
                   <li>Select any row for sink, serialization &amp; completion details</li>
@@ -600,8 +684,11 @@ function Dashboard() {
               {section === 'footprint' && <p className="context">{report.npmInstallMs === undefined ? 'Registry install timing is unavailable for this run.' : 'The npm install took ' + value('elapsedMs', report.npmInstallMs) + '.'}
                 {' '}The declared TracerNest Node.js range is {report.packageCompatibility?.[tracer]?.node ?? 'unspecified'}.</p>}
             </>}
+          </>}
           </section>
-
+          {advanced && comparison && <section id="comparison-features" tabIndex={-1} aria-label="Logger features and recommendations">
+            <Suspense fallback={<p role="status">Loading package comparisons…</p>}><Features report={report} /></Suspense>
+          </section>}
           <div className="evidence" id="methodology">
             <article className="card evidence-card"><h2>Methodology</h2>
               <p>The <a href="https://tracernest.info/">TracerNest project</a> maintains this portal. <a href={base + 'results.html'}>Published measurements</a> · <a href={base + 'install.html'}>Install tracernest-logger</a>. <a href={base + 'methodology.html'}>Read the benchmark methodology</a>.</p>
@@ -612,9 +699,9 @@ function Dashboard() {
                 <button type="button" className="subtle-button" onClick={() => saveExport(report.id + '-configuration.json',
                   JSON.stringify({ id: report.id, profile: report.profile, settings: report.settings, versions: report.versions, workloads: report.results.map(({ id, operations, target, parameters }) => ({ id, operations, target, parameters })) }, null, 2), 'application/json')}>Download configuration</button>
                 {report.id === data?.latest?.id && <><a href={reports + 'summary.md'} download>Run summary</a><a href={reports + 'comparison.json'} download>Comparison data</a><a href={reports + 'environment.json'} download>Environment JSON</a></>}
-                <a href={base + 'history.json'} download>Legacy runs</a></div>
+                <a href="https://github.com/ankit-kumar-khandelwal/tracernest-benchmark">Benchmark source</a><a href={base + 'history.json'} download>Legacy runs</a></div>
             </article>
-            <article className="card evidence-card"><h2>Execution environment</h2><dl className="environment">
+            <article className="card evidence-card"><h2>Execution environment</h2><p>{env.cpu} · {env.platform} · Node {env.node}</p><details><summary>Hardware and software details</summary><dl className="environment">
               <div><dt>CPU</dt><dd>{env.cpu} · {env.availableCpus} available cores</dd></div>
               <div><dt>Runtime</dt><dd>Node {env.node} · V8 {env.v8}</dd></div>
               <div><dt>System</dt><dd>{env.platform} {env.release} · {env.arch}</dd></div>
@@ -624,12 +711,15 @@ function Dashboard() {
               <div><dt>CPU cores</dt><dd>{env.logicalCpus} logical · Physical cores Not Recorded</dd></div>
               <div><dt>Flags</dt><dd>{env.runtimeFlags?.join(' ') ?? 'Not Recorded'}</dd></div>
               <div><dt>Method</dt><dd>Revision {report.methodology} · Schema {report.schemaVersion}</dd></div>
-            </dl>{env.runUrl && <a href={env.runUrl}>Verify GitHub Actions run</a>}</article>
+            <div><dt>Runner image</dt><dd>{env.runnerImage ?? 'Not Recorded'}</dd></div>
+              <div><dt>Packages</dt><dd>{Object.entries(report.versions).map(([key,version]) => targetName(key) + ' ' + version).join(', ')}</dd></div>
+              <div><dt>Storage</dt><dd>Per workload. Inspect its configuration and output destination.</dd></div>
+            </dl></details>{env.runUrl && <a href={env.runUrl}>Verify GitHub Actions run</a>}</article>
           </div>
         </>}
-        <footer>TracerNest Bench <span>Published benchmark reports</span></footer>
       </main>
     </div>
+    <SiteFooter base={base} />
   </>;
 }
 

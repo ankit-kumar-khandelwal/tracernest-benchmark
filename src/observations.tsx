@@ -24,20 +24,21 @@ export default function Observations({ points, metric, xLabel, title }: { points
       const lastX = Math.max(...points.map(point => point.x));
       const x = (n: number) => padding.left + (n - firstX) / (lastX - firstX || 1) * (width - padding.left - padding.right);
       const y = (n: number) => height - padding.bottom - (n - minY) / (maxY - minY || 1) * (height - padding.top - padding.bottom);
-      context.font = '12px system-ui';
-      context.fillStyle = '#385a4e';
-      context.strokeStyle = '#d9e5df';
+      const styles = getComputedStyle(node);
+      context.font = '13px system-ui';
+      context.fillStyle = styles.getPropertyValue('--muted').trim();
+      context.strokeStyle = styles.getPropertyValue('--line').trim();
       for (const tick of new Set([minY, (minY + maxY) / 2, maxY])) {
         context.beginPath(); context.moveTo(padding.left, y(tick)); context.lineTo(width - padding.right, y(tick)); context.stroke();
         context.fillText(value(metric, tick, true), 2, Math.max(12, y(tick) + 3), padding.left - 6);
       }
-      context.strokeStyle = '#08694b'; context.lineWidth = 2;
+      context.strokeStyle = styles.getPropertyValue('--accent').trim(); context.lineWidth = 2;
       context.beginPath();
       points.forEach((point, index) => index === 0 ? context.moveTo(x(point.x), y(point.y)) : context.lineTo(x(point.x), y(point.y)));
       context.stroke();
-      context.fillStyle = '#08694b';
+      context.fillStyle = styles.getPropertyValue('--accent').trim();
       points.forEach(point => { context.beginPath(); context.arc(x(point.x), y(point.y), 3.5, 0, Math.PI * 2); context.fill(); });
-      context.fillStyle = '#385a4e';
+      context.fillStyle = styles.getPropertyValue('--muted').trim();
       context.fillText(number.format(firstX), padding.left, height - 5);
       const last = number.format(lastX);
       if (firstX !== lastX) context.fillText(last, Math.min(width - context.measureText(last).width - 3, x(lastX)), height - 5);
@@ -45,7 +46,9 @@ export default function Observations({ points, metric, xLabel, title }: { points
     const observer = new ResizeObserver(draw);
     observer.observe(node);
     draw();
-    return () => observer.disconnect();
+    const theme = new MutationObserver(draw);
+    theme.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    return () => { observer.disconnect(); theme.disconnect(); };
   }, [points, metric]);
   if (!points.length) return null;
   return <figure className="observations">

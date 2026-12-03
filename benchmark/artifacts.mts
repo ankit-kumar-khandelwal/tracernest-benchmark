@@ -32,6 +32,7 @@ async function validateBundle(root: string) {
   const latest = parseReport(await readJson(join(root, 'latest.json')));
   const archived = await readdir(join(root, 'runs'));
   assert.equal(archived.length, history.length);
+  const runFilters = [];
   for (const reference of history) {
     const report = parseReport(await readJson(join(root, reference.path)));
     assert.equal(report.id, reference.id);
@@ -39,6 +40,11 @@ async function validateBundle(root: string) {
     assert.equal(report.version, reference.version);
     assert.equal(report.generatedAt, reference.generatedAt);
     verifyAggregates(report);
+    const loggerTargets = new Set(report.results.filter(row => row.category === 'comparison' || row.target === 'tracernest-logger').map(row => row.target));
+    const versions = Object.entries(report.versions).filter(([name]) => loggerTargets.has(name));
+    const env = report.environment;
+    runFilters.push({ id: report.id, versions: Object.fromEntries(versions),
+      environment: [env.runner ?? 'Local', env.platform, env.arch, env.node, env.cpu].join(' · ') });
   }
   assert.equal(history[0].id, latest.id);
   assert.equal(digest(await readFile(join(root, 'latest.json'))), digest(await readFile(join(root, history[0].path))));
@@ -57,13 +63,18 @@ async function validateBundle(root: string) {
     assert.deepEqual(entries, history.filter(run => run.version === version));
   }
   const files = [...staticFiles, ...history.map(run => run.path), ...versions.map(version => 'versions/' + version + '.json')];
-  return { latest, files };
+  return { latest, files, runFilters };
 }
 
-const output = process.argv[2] ? resolve(process.argv[2]) : undefined;
+const devIndex = process.argv[2] === '--dev-index';
+const output = process.argv[2] && !devIndex ? resolve(process.argv[2]) : undefined;
 const root = output ?? resolve('public');
 const directory = join(root, 'benchmarks');
-const { latest, files } = await validateBundle(directory);
+const { latest, files, runFilters } = await validateBundle(directory);
+if (output || devIndex) {
+  await writeFile(join(directory, 'run-filters.json'), JSON.stringify(runFilters) + '\n');
+  files.push('run-filters.json');
+}
 if (output) {
   const artifacts = await Promise.all(files.map(async path => {
     const bytes = await readFile(join(directory, path));

@@ -2,19 +2,36 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="/theme.js"></script>
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/header.css">
+<link rel="icon" type="image/svg+xml" href="/brand/tracernest.svg">
+<meta property="og:image" content="https://tracernest.online/brand/social.png">
+<meta name="twitter:image" content="https://tracernest.online/brand/social.png">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Explore reproducible Node.js logger benchmarks, memory usage and HTTP monitoring overhead for TracerNest, Pino, Winston and other libraries." />
     <link rel="canonical" href="https://tracernest.online/" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="TracerNest Bench | Node.js logger benchmarks" />
+    <meta property="og:title" content="TracerNest Benchmarks | Node.js logger benchmarks" />
     <meta property="og:description" content="Explore measured logging performance, monitoring overhead and methodology." />
     <meta property="og:url" content="https://tracernest.online/" />
-    <meta name="twitter:card" content="summary" />
-    <title>TracerNest Bench | Node.js logger benchmarks</title>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"TracerNest Bench","url":"https://tracernest.online/","publisher":{"@type":"Organization","name":"TracerNest","url":"https://tracernest.info/"}}</script>
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>TracerNest Benchmarks | Node.js logger benchmarks</title>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"TracerNest Benchmarks","url":"https://tracernest.online/","publisher":{"@type":"Organization","name":"TracerNest","url":"https://tracernest.info/"}}</script>
+    <noscript><style>.portal-loader { display: none; }</style></noscript>
   </head>
   <body>
-    <div id="root"><main><h1>Node.js logger benchmarks</h1><p>Compare logging throughput, memory usage and HTTP monitoring overhead.</p><p id="published-summary"></p><a href="./methodology.html">Benchmark methodology</a> · <a href="./results.html">Published results</a> · <a href="./install.html">Install tracernest-logger</a> · <a href="https://tracernest.info/">TracerNest product site</a></main></div>
+    <div id="root"></div>
+    <div class="portal-loader" role="status" aria-atomic="true">
+      <div class="portal-loader-panel">
+        <img src="/brand/tracernest.svg" width="40" height="40" alt="">
+        <strong>TracerNest Benchmarks</strong>
+        <div class="portal-loader-track" aria-hidden="true"></div>
+        <p id="portal-loading-message">Loading benchmark results…</p>
+        <a id="portal-loading-retry" href="./" hidden>Reload benchmarks</a>
+      </div>
+    </div>
+    <noscript><main class="portal-no-script"><h1>Node.js logger benchmarks</h1><p>Compare logging throughput, memory usage and HTTP monitoring overhead.</p><p id="published-summary"></p><a href="./methodology.html">Benchmark methodology</a> · <a href="./results.html">Published results</a> · <a href="./install.html">Install tracernest-logger</a> · <a href="https://tracernest.info/">TracerNest product site</a></main></noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

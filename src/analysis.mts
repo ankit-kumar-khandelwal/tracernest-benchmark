@@ -25,7 +25,7 @@ const labels: Record<string, string> = {
   postGcHeapBytes: 'Post-GC heap', postGcRssBytes: 'Post-GC RSS', observedPeakHeapBytes: 'Observed peak heap',
   startHeapBytes: 'Starting heap', normalizedCpuPercent: 'Normalized CPU', userCpuMs: 'User CPU',
   systemCpuMs: 'System CPU', retainedCount: 'Retained records', readyMs: 'Time to listen',
-  coldImportMs: 'Cold import', initMs: 'Initialization', storeInitMs: 'Storage initialization', shutdownMs: 'Shutdown',
+  directDependencies: 'Direct dependencies', resolvedProductionDependencies: 'Resolved production dependencies', coldImportMs: 'Cold import', initMs: 'Initialization', storeInitMs: 'Storage initialization', shutdownMs: 'Shutdown',
   sloExceeded: 'Threshold check', steadyOpsPerSecond: 'Throughput at capacity',
   minimumWindowOps: 'Minimum window throughput', maximumWindowOps: 'Maximum window throughput',
 };
@@ -33,7 +33,7 @@ export const metricLabel = (metric: string) => labels[metric] ?? humanize(metric
 
 export function direction(metric: string): 'higher' | 'lower' | undefined {
   if (['operationsPerSecond', 'steadyOpsPerSecond', 'fillOpsPerSecond', 'minimumWindowOps', 'maximumWindowOps'].includes(metric)) return 'higher';
-  if (/^(latency|eventLoop.*Ms|observedPeak|postGc|startHeap|coldImport|ready|initMs|shutdown|elapsed|storeInit|userCpu|systemCpu|normalizedCpu|unexpectedErrorRate|compressedBytes|unpackedBytes|maxTimerDriftMs)/.test(metric)) return 'lower';
+  if (/^(latency|eventLoop.*Ms|observedPeak|postGc|startHeap|coldImport|ready|initMs|shutdown|elapsed|storeInit|userCpu|systemCpu|normalizedCpu|unexpectedErrorRate|directDependencies|resolvedProductionDependencies|compressedBytes|unpackedBytes|maxTimerDriftMs)/.test(metric)) return 'lower';
 }
 
 export function value(metric: string, amount: number | undefined, shortRate = false): string {

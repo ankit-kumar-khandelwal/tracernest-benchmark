@@ -74,3 +74,7 @@ Choose Structured logs, Plain logs or Capability coverage to see the configured 
 For focused configurations, pass `--case <id>` and `--config <file>`. The file maps those selected case IDs to numeric overrides for parameters the workload already defines, such as `cap`, `bytes`, `durationMs`, or `concurrency`. This mode writes diagnostics only. Output sinks are chosen by the workload adapter. See [artifact formats](docs/RESULT_SCHEMA.md) and the [public methodology](public/methodology.html).
 
 Run `npm run lint`, `npm run typecheck`, `npm test`, `npm run validate:artifacts`, and `npm run build`. Install Chromium with `npx playwright install chromium` before `npm run test:browser`. Set `PLAYWRIGHT_BROWSERS_PATH` consistently if using a project-local browser cache.
+
+## Benchmark portal UI
+
+See [the redesign report](docs/UI_REVAMP_REPORT.md) for the component and theme organization, verdict rules, data sources, local QA commands and deployment details.

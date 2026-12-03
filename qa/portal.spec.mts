@@ -2,7 +2,7 @@ import { mkdir } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 
 const route = '/tracernest-benchmark/';
-const widths = [320, 375, 390, 480, 768, 1024, 1280, 1440, 1920, 2560];
+const widths = [320, 375, 390, 425, 480, 768, 1024, 1280, 1440, 1920, 2560];
 
 for (const width of widths) {
   test('render, navigate and fit at ' + width + ' px', async ({ page }) => {
@@ -12,13 +12,16 @@ for (const width of widths) {
     page.on('response', response => { if (response.status() >= 400) errors.push(response.status() + ' ' + response.url()); });
     await page.setViewportSize({ width, height: width < 900 ? 900 : 1000 });
     await page.goto(route);
-    await expect(page.getByRole('heading', { name: 'Benchmark results' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'TracerNest benchmark results' })).toBeVisible();
+    await expect(page.getByRole('heading', {name:'Results at a glance'})).toBeVisible();
+    if ([390,768,1440].includes(width)) await page.screenshot({path:'docs/screenshots/overview-'+width+'.png'});
+    await page.getByRole('button',{name:'View technical details'}).click();
     await expect(page.getByRole('table', { name: 'Benchmark results' })).toBeVisible();
     const assertGeometry = async () => {
       const geometry = await page.evaluate(() => ({
         viewport: document.documentElement.clientWidth,
         documentWidth: document.documentElement.scrollWidth,
-        clipped: Array.from(document.querySelectorAll<HTMLElement>('.overview > div, .filters, .chart-panel, .bar-row, .bar-row strong, .release, .card-heading .control'))
+        clipped: Array.from(document.querySelectorAll<HTMLElement>('.topbar-inner, .topbar-tools, .overview > div, .filters, .chart-panel, .bar-row, .bar-row strong, .release, .card-heading .control'))
           .filter(node => node.getBoundingClientRect().width > 0 && node.scrollWidth > node.clientWidth + 2)
           .map(node => node.className || node.tagName),
         overlapping: Array.from(document.querySelectorAll('.bar-row')).some(row => {
@@ -47,6 +50,13 @@ for (const width of widths) {
       await toggle.click();
       const menu = page.getByRole('dialog', { name: 'Benchmarks' });
       await expect(menu).toBeVisible();
+      const navigation = menu.getByRole('navigation', {name:'Benchmark sections'});
+      const scroller = navigation.locator('.nav-scroll');
+      await scroller.evaluate(element => { element.scrollTop = element.scrollHeight; });
+      expect(await scroller.evaluate(element => element.scrollTop)).toBeGreaterThan(0);
+      const search = navigation.getByLabel('Filter benchmark categories');
+      await expect(search).toBeInViewport();
+      expect((await search.boundingBox())!.y + (await search.boundingBox())!.height).toBeLessThan((await scroller.boundingBox())!.y);
       await expect(menu.getByRole('button', { name: 'Close benchmark menu' })).toBeFocused();
       if (width === 390) await page.screenshot({ path: 'docs/screenshots/drawer-390.png', animations: 'disabled' });
       await page.keyboard.press('Escape');
@@ -67,6 +77,7 @@ for (const width of widths) {
 
 test('filter, sort, inspect, download and select an archive', async ({ page }) => {
   await page.goto(route);
+  await page.getByRole('button',{name:'View technical details'}).click();
   await expect(page.getByRole('heading', { name: 'TracerNest suite' })).toBeVisible();
   await expect(page.getByLabel('TracerNest benchmark highlights')).toBeVisible();
   const fullOption = await page.getByLabel('Published run').locator('option', { hasText: 'Full' }).first().getAttribute('value');
@@ -118,3 +129,66 @@ test('invalid report is shown as a recoverable error', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Retry' })).toBeVisible();
 });
 
+
+test('shows measured advantages, versioned features and conservative pair verdicts', async ({ page }) => {
+  await page.goto(route);
+  const peaks = page.getByRole('article', {name:'TracerNest',exact:true});
+  const raw = await page.request.get(route + 'benchmarks/latest.json');
+  const report = await raw.json() as import('../benchmark/model.mts').Report;
+  const rates = report.results.filter(row => row.category === 'logging' && row.target === 'tracernest-logger' && row.status === 'passed')
+    .flatMap(row => row.metrics?.operationsPerSecond ? [row.metrics.operationsPerSecond.median] : []);
+  const peak = new Intl.NumberFormat('en', {notation:'compact',maximumFractionDigits:1}).format(Math.max(...rates));
+  await expect(peaks).toContainText(peak + ' ops/s');
+  await expect(page.locator('#overview').getByText(/Pino|Roarr|Winston/)).toHaveCount(0);
+  await expect(page.locator('#features')).toHaveCount(0);
+  await peaks.getByRole('button', {name:'View TracerNest peak evidence'}).click();
+  await expect(page.locator('#samples')).toContainText('TracerNest');
+  const advantages = page.locator('#advantages');
+  await expect(advantages.getByRole('heading',{name:'Zero direct runtime dependencies'})).toBeVisible();
+  await advantages.getByRole('button',{name:'View package evidence'}).click();
+  await expect(page.getByRole('heading',{name:/Package footprint/})).toBeVisible();
+  await expect(page.locator('#samples')).toContainText('Direct dependencies');
+  await page.getByRole('button',{name:'Compare loggers',exact:true}).click();
+  await expect(page.getByRole('region',{name:'Pairwise comparison'})).toContainText('Different test configuration');
+  await page.getByText('Select libraries to compare',{exact:true}).click();
+  await page.getByRole('checkbox',{name:'Pino',exact:true}).check();
+  await page.getByRole('checkbox',{name:'Roarr',exact:true}).check();
+  await expect(page.getByRole('table',{name:'Benchmark results'}).getByRole('row')).toHaveCount(3);
+  await page.getByText('Filter run options',{exact:true}).click();
+  await expect(page.getByLabel('Execution environment')).toBeEnabled();
+  await page.getByLabel('Benchmark profile').selectOption('quick');
+  await expect(page.getByLabel('Published run').locator('option').filter({hasText:'Standard'})).toHaveCount(0);
+  await page.locator('#features summary').click();
+  await expect(page.locator('#features')).toContainText('✓ Verified');
+});
+
+test('shows the startup loader until the initial report is available', async ({ page }) => {
+  let release!: () => void;
+  const reportGate = new Promise<void>(resolve => { release = resolve; });
+  await page.route('**/benchmarks/latest.json', async route => {
+    await reportGate;
+    await route.continue();
+  });
+  await page.goto(route);
+  try {
+    await expect(page.getByRole('status').getByText('Loading benchmark results…')).toBeVisible();
+    await expect(page.getByRole('banner')).toHaveCount(0);
+    await page.screenshot({path:'docs/screenshots/startup-loader.png', animations:'disabled'});
+  } finally {
+    release();
+  }
+  await expect(page.getByRole('heading', { name: 'Results at a glance' })).toBeVisible();
+  await expect(page.locator('.portal-loader')).toBeHidden();
+  const header = page.getByRole('navigation', { name: 'Portal links' });
+  await header.getByRole('button', { name: 'Compare' }).click();
+  await expect(page.getByRole('heading', { name: 'Logger comparison' })).toBeVisible();
+  await header.getByRole('button', { name: 'History' }).click();
+  await expect(page.getByRole('heading', { name: 'Compare published runs' })).toBeVisible();
+});
+
+test('startup loader provides recovery when the portal script fails', async ({ page }) => {
+  await page.route('**/assets/index-*.js', route => route.abort());
+  await page.goto(route);
+  await expect(page.getByRole('status')).toContainText('The benchmark portal could not start.');
+  await expect(page.getByRole('link', {name: 'Reload benchmarks'})).toBeVisible();
+});

@@ -1,30 +1,83 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Benchmark methodology | TracerNest Bench</title>
+<html lang="en"><head><meta charset="utf-8"><script src="./theme.js"></script>
+<link rel="stylesheet" href="./theme.css">
+<link rel="stylesheet" href="./header.css">
+<link rel="icon" type="image/svg+xml" href="./brand/tracernest.svg">
+<meta property="og:image" content="https://tracernest.online/brand/social.png">
+<meta name="twitter:image" content="https://tracernest.online/brand/social.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Benchmark methodology | TracerNest Benchmarks</title>
 <meta name="description" content="How TracerNest measures Node.js logging, memory use and HTTP monitoring overhead, with controls and reproduction commands.">
 <link rel="canonical" href="https://tracernest.online/methodology.html">
 <meta property="og:title" content="TracerNest benchmark methodology"><meta property="og:type" content="website">
 <meta property="og:url" content="https://tracernest.online/methodology.html">
 <meta property="og:description" content="Workload definitions, measurement controls, retention and reproduction commands.">
-<meta name="twitter:card" content="summary">
-<style>
-:root{color:#14241f;background:#f4f8f6;font:16px/1.65 system-ui,sans-serif}body{margin:0}header{background:#102822;color:#f3fff7;padding:1rem;display:flex;justify-content:center}header a{color:inherit}main{max-width:76ch;margin:auto;padding:1.25rem clamp(1rem,4vw,3rem) 3rem}h1,h2{line-height:1.18}h2{margin-top:1.8em}a{color:#08694b}code{background:#e5f5ee;padding:.12em .25em;border-radius:4px;overflow-wrap:anywhere}dd{margin:0 0 .65rem}dt{font-weight:700}
-</style></head>
-<body><header><a href="./">TracerNest Bench results</a></header><main>
-<h1>Benchmark methodology</h1>
-<p>The TracerNest project maintains this benchmark portal. The suite measures Node.js logging and observability workloads and reports their cost under recorded configurations. Project-maintained results can be independently reproduced with the run configuration, package versions and raw samples.</p>
-<h2>Workloads and comparisons</h2>
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="./research.css"></head>
+<body><header class="topbar research-topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./" aria-label="TracerNest Benchmarks home"><span class="brand-emblem"><img class="brand-logo" width="28" height="28" src="./brand/tracernest.svg" alt=""></span><span class="brand-name"><strong>TracerNest</strong><span>Benchmarks</span></span></a>
+    <nav class="topbar-nav" aria-label="Portal links"><a href="./#overview">Overview</a><a href="./?view=comparison#section-heading">Compare</a><a href="./?view=regression#section-heading">History</a><a href="./methodology.html" aria-current="page">Methodology</a></nav>
+    <div class="topbar-tools">
+      <div class="theme-switch" role="group" aria-label="Color theme"><button type="button" data-theme-option="light" aria-label="Light theme" title="Light theme" aria-pressed="false"><svg class="ui-icon" width="18" height="18" aria-hidden="true"><use href="./brand/ui-icons.svg#sun"></use></svg></button><button type="button" data-theme-option="dark" aria-label="Dark theme" title="Dark theme" aria-pressed="false"><svg class="ui-icon" width="18" height="18" aria-hidden="true"><use href="./brand/ui-icons.svg#moon"></use></svg></button><button type="button" data-theme-option="system" aria-label="System theme" title="System theme" aria-pressed="true"><svg class="ui-icon" width="18" height="18" aria-hidden="true"><use href="./brand/ui-icons.svg#monitor"></use></svg></button></div>
+      <details class="mobile-page-menu"><summary aria-label="Open site navigation"><svg class="ui-icon" width="20" height="20" aria-hidden="true"><use href="./brand/ui-icons.svg#menu"></use></svg></summary><nav class="mobile-page-nav" aria-label="Mobile portal links"><a href="./#overview">Overview</a><a href="./?view=comparison#section-heading">Compare</a><a href="./?view=regression#section-heading">History</a><a href="./methodology.html" aria-current="page">Methodology</a></nav></details>
+    </div>
+  </div>
+</header>
+<main class="methodology">
+  <header class="method-hero">
+    <h1>Benchmark methodology</h1>
+    <p>The TracerNest project maintains this benchmark portal. The suite measures Node.js logging and observability workloads and reports their cost under recorded configurations. Project-maintained results can be independently reproduced with the run configuration, package versions and raw samples.</p>
+    <div class="method-actions"><a href="./results.html">Read published results</a><a href="#reproduction">Reproduce a run</a></div>
+  </header>
+  <div class="method-layout">
+    <nav class="method-toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <ul><li><a href="#overview">In plain language</a></li><li><a href="#workloads">Workloads and comparisons</a></li><li><a href="#measurements">Sampling and metrics</a></li><li><a href="#reproduction">Reproduce a run</a></li><li><a href="#limits">How to interpret results</a></li></ul>
+    </nav>
+    <div class="method-content">
+      <section class="method-section" id="overview" aria-labelledby="overview-title"><h2 id="overview-title"><span class="method-icon"><svg class="ui-icon" width="20" height="20" aria-hidden="true"><use href="./brand/ui-icons.svg#book-open"></use></svg></span>In plain language</h2>
+<p>We give each logger a defined task and repeat the test. Logging speed shows how many messages it handles per second. Response time and memory tell you what the application spends to do the work. A searchable log buffer does more than a sink that counts and discards messages, so their timings answer different questions.</p>
+</section>
+<section class="method-section" id="workloads" aria-labelledby="workloads-title"><h2 id="workloads-title"><span class="method-icon"><svg class="ui-icon" width="20" height="20" aria-hidden="true"><use href="./brand/ui-icons.svg#layers"></use></svg></span>Workloads and comparisons</h2>
+<p>The comparison verdict treats synchronous JSON counting sinks as one output cohort while retaining each adapter’s serialization details. Package import and dependency counts share the installed-package workload. A difference up to 2% of the baseline is labeled comparable as a practical display rule. Statistical significance requires separate evidence. A zero baseline has no relative percentage.</p>
 <p>Plain logger comparisons send the same info message. Structured comparisons add a request ID, duration and a nested response object. The suite exercises TracerNest, Node Console, Pino, Winston, Bunyan, Log4js, Errsole, Roarr, Bole, tslog, loglevel and Signale. The result explorer discloses each configured serialization, buffering and completion path. Measure equivalent output and retention before drawing comparative efficiency conclusions.</p>
 <p>TracerNest keeps records in a searchable, bounded in-memory ring. The other logger paths deliver to counting sinks that discard outputs. Errsole waits for its expected deliveries within the timed interval. Logging comparison paths exclude durable writes. HTTP monitoring uses paired loopback applications with the same inputs and schedules. The client and server share the worker process.</p>
-<h2>Sampling and metrics</h2>
+</section>
+<section class="method-section" id="measurements" aria-labelledby="measurements-title"><h2 id="measurements-title"><span class="method-icon"><svg class="ui-icon" width="20" height="20" aria-hidden="true"><use href="./brand/ui-icons.svg#activity"></use></svg></span>Sampling and metrics</h2>
 <p>Each measured sample runs in a fresh Node.js process. It performs configured warm-ups with separate state, then times the workload. Explicit GC and resource sampling are recorded. Cleanup and result verification normally happen outside the timed interval. Startup and recovery workloads include their named operations. Publication defaults to 10 independent samples. Fewer than 10 samples are labeled preliminary in the portal.</p>
-<dl><dt>Throughput</dt><dd>Completed workload operations divided by elapsed wall time. HTTP throughput counts attempts and reports expected and unexpected errors separately.</dd>
-<dt>Distribution</dt><dd>Mean and median describe the sample center. Population variance is the mean squared distance from the mean, and standard deviation is its square root. For nonnegative observations with a positive mean, CV is standard deviation divided by mean. A small sample count or skew can make dispersion estimates unstable.</dd>
-<dt>Latency and event-loop delay</dt><dd>HTTP percentiles come from individual latency observations within each measured sample. Event-loop percentiles come from the Node histogram. A median of per-sample P95 values is different from the P95 of pooled requests. Archived summaries cannot reconstruct request distributions or confidence intervals.</dd>
-<dt>CPU and memory</dt><dd>CPU utilization normalizes process CPU time by wall time and available parallelism. Periodic memory sampling can miss brief peaks. RSS high-water includes warm-up and setup. Post-GC heap is a point measurement with workload state still retained.</dd>
-<dt>Retention</dt><dd>Processed operations can exceed configured capacity. The ring overwrites the oldest record as capacity fills. The retention workload checks the final records and their order. Recent timestamp bookkeeping has a separate lifetime from retained records.</dd></dl>
-<h2>Reproduce and interpret</h2>
-<p>Use the installed Node version listed in the run. Install locked dependencies with <code>npm ci --ignore-scripts</code>. Use <code>npm run benchmark -- --profile quick --version 2.0.1 --samples 3 --warmups 1 --no-publish</code> for a short example. Substitute the exact version, profile and sample settings from the downloadable run config. Full and Publication runs are explicit, long-running operations.</p>
+<dl class="metric-cards"><div><dt>Throughput</dt><dd>Completed workload operations divided by elapsed wall time. HTTP throughput counts attempts and reports expected and unexpected errors separately.</dd></div>
+<div><dt>Distribution</dt><dd>Mean and median describe the sample center. Population variance is the mean squared distance from the mean, and standard deviation is its square root. For nonnegative observations with a positive mean, CV is standard deviation divided by mean. A small sample count or skew can make dispersion estimates unstable.</dd></div>
+<div><dt>Latency and event-loop delay</dt><dd>HTTP percentiles come from individual latency observations within each measured sample. Event-loop percentiles come from the Node histogram. A median of per-sample P95 values is different from the P95 of pooled requests. Archived summaries cannot reconstruct request distributions or confidence intervals.</dd></div>
+<div><dt>CPU and memory</dt><dd>CPU utilization normalizes process CPU time by wall time and available parallelism. Periodic memory sampling can miss brief peaks. RSS high-water includes warm-up and setup. Post-GC heap is a point measurement with workload state still retained.</dd></div>
+<div><dt>Retention</dt><dd>Processed operations can exceed configured capacity. The ring overwrites the oldest record as capacity fills. The retention workload checks the final records and their order. Recent timestamp bookkeeping has a separate lifetime from retained records.</dd></div></dl>
+</section>
+<section class="method-section" id="reproduction" aria-labelledby="reproduction-title"><h2 id="reproduction-title"><span class="method-icon"><svg class="ui-icon" width="20" height="20" aria-hidden="true"><use href="./brand/ui-icons.svg#repeat"></use></svg></span>Reproduce a run</h2>
+<p>Use the Node.js version in the run’s environment metadata. Install the locked dependencies, then run this short example from the benchmark repository.</p>
+<pre><code>npm ci --ignore-scripts
+npm run benchmark -- --profile quick --version 2.0.1 --samples 3 --warmups 1 --no-publish</code></pre>
+<p>Substitute the version, profile and sample settings from the downloadable run configuration. Full and Publication runs are explicit, long-running operations.</p>
+<ul class="method-resources">
+  <li><a href="https://github.com/ankit-kumar-khandelwal/tracernest-benchmark">Benchmark source code</a></li>
+  <li><a href="./benchmarks/latest.json">Latest JSON report</a></li>
+  <li><a href="./benchmarks/manifest.json">Artifact manifest and SHA-256 checksums</a></li>
+</ul>
+</section>
+<section class="method-section" id="limits" aria-labelledby="limits-title"><h2 id="limits-title"><span class="method-icon"><svg class="ui-icon" width="20" height="20" aria-hidden="true"><use href="./brand/ui-icons.svg#shield"></use></svg></span>How to interpret results</h2>
 <p>Compare releases only when methodology, engine fingerprint, execution environment, sample configuration and workload definitions are compatible. Shared runner contention can still affect measurements. Skipped, unsupported and failed workloads carry explanations. Older archives may lack runtime flags, elapsed suite duration, and lifecycle counts.</p>
-<p><a href="./benchmarks/manifest.json">Artifact manifest and SHA-256 checksums</a></p>
-</main></body></html>
+</section>
+    </div>
+  </div>
+</main><footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-intro">
+      <a class="footer-home" href="./"><img src="./brand/tracernest.svg" width="28" height="28" alt="">TracerNest Benchmarks</a>
+      <p>Node.js logging benchmarks maintained by the TracerNest project.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <div><h2>Benchmarks</h2><ul><li><a href="./#overview">Overview</a></li><li><a href="./?view=comparison#section-heading">Compare loggers</a></li><li><a href="./?view=regression#section-heading">Run history</a></li></ul></div>
+      <div><h2>Evidence</h2><ul><li><a href="./methodology.html" aria-current="page">Methodology</a></li><li><a href="./results.html">Published results</a></li><li><a href="./benchmarks/latest.json">Latest raw report</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://tracernest.info/">TracerNest website</a></li><li><a href="https://github.com/ankit-kumar-khandelwal/tracernest-benchmark">Source on GitHub</a></li><li><a href="https://www.npmjs.com/package/tracernest-logger">npm package</a></li></ul></div>
+    </nav>
+  </div>
+</footer></body></html>

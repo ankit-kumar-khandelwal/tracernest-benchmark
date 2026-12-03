@@ -4,6 +4,7 @@
   "description": "",
   "scripts": {
     "benchmark": "node benchmark/run.mts",
+    "predev": "node benchmark/artifacts.mts --dev-index",
     "dev": "vite --base ./",
     "build": "vite build --base ./ && node benchmark/artifacts.mts dist",
     "preview": "vite preview --base ./",

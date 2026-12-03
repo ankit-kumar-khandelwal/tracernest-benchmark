@@ -2,3 +2,4 @@ node_modules/
 .npm-cache/
 .benchmark-tmp/
 dist/
+public/benchmarks/run-filters.json
